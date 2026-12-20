@@ -378,6 +378,7 @@ a { color: inherit; }
 }
 .tab:active { color: var(--ink); }
 .tab.is-on { background: var(--ink); color: var(--bg); }
+[data-theme="blaze"] .tab.is-on { background: linear-gradient(135deg, #f46a12, #e04a02); color: #0a0a0a; }
 
 /* ---------- panels ---------- */
 
@@ -470,15 +471,60 @@ body.is-offline .wx-btn { opacity: 0.6; }
     radial-gradient(85% 120% at 100% 0%, color-mix(in srgb, var(--wind) calc(var(--glow) * 24%), transparent), transparent 62%),
     var(--glass);
 }
-[data-theme="blaze-light"] .readout {
-  background:
-    radial-gradient(85% 120% at 0% 0%, rgba(241, 96, 1, 0.16), transparent 62%),
-    radial-gradient(85% 120% at 100% 0%, rgba(217, 195, 171, 0.42), transparent 62%),
-    var(--glass);
-}
 /* Blaze themes: the solution itself is the orange */
 [data-theme^="blaze"] .big--elev { color: var(--elev); }
 [data-theme^="blaze"] .big--wind { color: var(--wind); }
+/* Blaze: the solution sits on a solid blaze-orange card in black ink, like hunter orange.
+   The card re-scopes the colour tokens, so everything inside it follows. */
+[data-theme="blaze"] .readout {
+  --ink: #0a0a0a;
+  --ink-2: #1c1c1c;
+  --dim: rgba(10, 10, 10, 0.66);
+  --faint: rgba(10, 10, 10, 0.42);
+  --line: rgba(10, 10, 10, 0.16);
+  --line-2: rgba(10, 10, 10, 0.24);
+  --panel-2: rgba(255, 255, 255, 0.16);
+  --elev: #0a0a0a;
+  --wind: #0a0a0a;
+  --angle: #0a0a0a;
+  --elev-grad: #0a0a0a;
+  --wind-grad: #0a0a0a;
+  --on-accent: #ff7a24;
+  --glow: 0;
+  --big-weight: 400;
+  color: var(--ink);
+  border-color: rgba(255, 170, 110, 0.5);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 200, 150, 0.32), transparent 55%),
+    linear-gradient(135deg, #f46a12 0%, #e85002 52%, #cf3a02 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 12px 34px rgba(232, 80, 2, 0.3);
+}
+[data-theme="blaze"] .solve__error { color: #0a0a0a; background: rgba(10, 10, 10, 0.14); }
+/* Blaze Light inverts it: a black card with orange numbers */
+[data-theme="blaze-light"] .readout {
+  --ink: #f9f9f9;
+  --ink-2: #d6d6d6;
+  --dim: #a7a7a7;
+  --faint: #646464;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-2: rgba(255, 255, 255, 0.18);
+  --panel-2: rgba(255, 255, 255, 0.08);
+  --elev: #f16001;
+  --wind: #ff9a4d;
+  --angle: #ffb27a;
+  --elev-grad: linear-gradient(135deg, #f16001, #c10801);
+  --wind-grad: linear-gradient(135deg, #ffb377, #e85002);
+  --on-accent: #0a0a0a;
+  --glow: 0.6;
+  color: var(--ink);
+  border-color: #000;
+  background:
+    radial-gradient(85% 120% at 0% 0%, rgba(241, 96, 1, 0.3), transparent 62%),
+    radial-gradient(85% 120% at 100% 0%, rgba(193, 8, 1, 0.24), transparent 62%),
+    #0a0a0a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 34px rgba(0, 0, 0, 0.22);
+}
+[data-theme="blaze-light"] .solve__error { color: #ff7a5c; }
 [data-theme="day"] .readout {
   background:
     radial-gradient(85% 120% at 0% 0%, rgba(255, 170, 130, 0.32), transparent 62%),
@@ -787,6 +833,7 @@ body.is-offline .wx-btn { opacity: 0.6; }
 }
 .chip:active { background: var(--panel-3); }
 .chip.is-on { background: var(--ink); border-color: var(--ink); color: var(--bg); box-shadow: none; }
+[data-theme="blaze"] .chip.is-on { background: linear-gradient(135deg, #f46a12, #e04a02); border-color: transparent; color: #0a0a0a; }
 .chip--add { color: var(--dim); border-style: dashed; border-color: var(--line-2); background: transparent; box-shadow: none; }
 .chip--add .ico { width: 14px; height: 14px; }
 
@@ -1016,6 +1063,14 @@ body.is-offline .wx-btn { opacity: 0.6; }
 .ruler--v .ruler__lens { left: 38px; right: 6px; top: 50%; height: 40px; transform: translateY(-50%); align-items: center; }
 .ruler__lens-v { font: 600 21px/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--ink); }
 .ruler__lens-u { font: 600 9px/1 var(--mono); letter-spacing: 0.1em; color: var(--accent); }
+/* Blaze themes: the distance lens is solid orange */
+[data-theme^="blaze"] .ruler__lens {
+  background: linear-gradient(135deg, #f46a12, #d84402);
+  border-color: rgba(255, 170, 110, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 18px rgba(232, 80, 2, 0.35);
+}
+[data-theme^="blaze"] .ruler__lens-v { color: #0a0a0a; }
+[data-theme^="blaze"] .ruler__lens-u { color: rgba(10, 10, 10, 0.7); }
 
 /* ---------- sheets ---------- */
 
