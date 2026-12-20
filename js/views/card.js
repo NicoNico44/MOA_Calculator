@@ -6,6 +6,7 @@ import { segmented } from '../ui/sheet.js';
 import { store, activeRifle } from '../store.js';
 import { solveState, ammoFor, ammoLabel, toScope, scopeUnitLabel, scopeDecimals, clicks, airInfo } from '../calc.js';
 import { clockText } from '../engine/units.js';
+import { GLOSSARY } from '../glossary.js';
 
 export function createCardView() {
   const context = h('div', { class: 'card__ctx' });
@@ -24,7 +25,8 @@ export function createCardView() {
     context,
     h('div', { class: 'card__controls' }, h('span', { class: 'micro' }, 'Every'), stepSeg, h('span', { class: 'micro' }, 'yd')),
     wrap,
-    h('p', { class: 'note page__foot' }, 'Tap a row to load that distance. Rows turn amber when the bullet goes transonic (Mach 1.2) and red when it goes subsonic — expect more spread there.'));
+    h('p', { class: 'note page__foot' }, 'Tap a row to load that distance. Rows turn amber when the bullet goes transonic (Mach 1.2) and red when it goes subsonic — expect more spread there.'),
+    legend());
 
   function distances(state) {
     const step = state.settings.cardStep;
@@ -66,8 +68,8 @@ export function createCardView() {
     const showClicks = state.settings.showClicks && Number(rifle.clickValue) > 0;
 
     const head = h('tr', null,
-      th('Yd'), th(`Elev ${unit}`), showClicks ? th('Clk') : null, th(`Wind ${unit}`), th(`10 mph`), showLead ? th(`Lead`) : null,
-      th('Drop in'), th('Vel fps'), th('Energy'), th('Time s'));
+      th('Yd'), th(`Elev ${unit}`), showClicks ? th('Clk') : null, th(`Wind ${unit}`), th('Impact fps'), th(`10 mph`), showLead ? th(`Lead`) : null,
+      th('Drop in'), th('Energy'), th('Time s'));
     const rows = distances(state).map((d) => {
       const p = traj.at(d);
       if (!p) return h('tr', { class: 'is-out' }, h('td', null, int(d)), h('td', { colspan: '9' }, 'beyond reach'));
@@ -85,10 +87,10 @@ export function createCardView() {
       h('td', { class: 'dope__elev' }, `${e < 0 ? '−' : ''}${fixed(Math.abs(e), dec)}`),
       showClicks ? h('td', { class: 'dope__clk' }, `${e < 0 ? 'D' : 'U'}${ce}`) : null,
       h('td', { class: 'dope__wind' }, Math.abs(w) < 0.5 * 10 ** -dec ? '0' : `${w < 0 ? 'L' : 'R'} ${fixed(Math.abs(w), dec)}`),
+      h('td', { class: 'dope__vel' }, int(p.velocityFps)),
       h('td', null, w10v === null ? '—' : fixed(w10v, dec)),
       showLead ? h('td', null, fixed(Math.abs(toScope(p.leadMoa, rifle)), dec)) : null,
       h('td', null, fixed(p.dropIn, 1)),
-      h('td', null, int(p.velocityFps)),
       h('td', null, int(p.energyFtLb)),
       h('td', null, fixed(p.tofS, 2)));
       return tr;
@@ -97,6 +99,20 @@ export function createCardView() {
   }
 
   return { el: root, render };
+}
+
+// what each column means
+function legend() {
+  const rows = [
+    ['Elev', 'elevation'], ['Clk', null, 'Elevation in turret clicks: U up, D down.'], ['Wind', 'windage'],
+    ['Impact fps', 'velocity'], ['10 mph', 'w10'], ['Lead', 'lead'], ['Drop in', 'drop'], ['Energy', 'energy'], ['Time s', 'time'],
+  ];
+  return h('details', { class: 'learn card__legend' },
+    h('summary', { class: 'learn__sum' }, h('span', { class: 'learn__i', 'aria-hidden': 'true' }, 'i'), 'What the columns mean'),
+    h('dl', { class: 'legend' }, ...rows.flatMap(([col, key, text]) => {
+      const g = key ? GLOSSARY[key] : null;
+      return [h('dt', null, col), h('dd', null, g ? `${g.what} ${g.why}` : text)];
+    })));
 }
 
 function th(text) {

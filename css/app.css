@@ -926,7 +926,10 @@ body.is-offline .wx-btn { opacity: 0.6; }
 }
 .stat__v { display: inline-flex; align-items: center; gap: 2px; }
 .stat__u { margin-left: 2px; font-size: 9.5px; font-weight: 500; color: var(--dim); }
-.stat--btn { border-radius: 10px; }
+.stat--btn, .stat--info { border-radius: 10px; }
+.stat--info:active, .out[role="button"]:active, .reading:active { background: var(--panel-2); }
+.out[role="button"] { cursor: pointer; border-radius: 12px; }
+button.badge { font: 700 9.5px/1 var(--mono); }
 .stat--btn .stat__v { color: var(--dim); }
 .stat--btn.is-on .stat__v { color: var(--angle); }
 .stat--btn:active { background: var(--panel-2); }
@@ -1035,6 +1038,8 @@ body.is-offline .wx-btn { opacity: 0.6; }
   font-variant-numeric: tabular-nums;
 }
 .dial-info__item b { font-weight: 600; }
+button.dial-info__item { padding: 4px 6px; margin: -4px -6px; border-radius: 10px; }
+button.dial-info__item:active { background: var(--panel-2); }
 .dial-info__item .tri { color: var(--wind); }
 
 /* the distance ruler sits in a recessed well */
@@ -1890,9 +1895,55 @@ body.is-offline .wx-btn { opacity: 0.6; }
   border-radius: 16px;
   background: var(--panel-2);
 }
+.reading { width: 100%; text-align: left; }
 .reading .micro { font-size: 8px; }
 .reading__v { font: 500 17px/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .reading__u { margin-left: 3px; font-size: 10px; font-weight: 500; color: var(--dim); }
+
+/* "What is this?" */
+.learn {
+  margin: 2px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.learn__sum {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-2);
+  list-style: none;
+  cursor: pointer;
+}
+.learn__sum::-webkit-details-marker { display: none; }
+.learn__i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  font: italic 700 12px/1 Georgia, "Times New Roman", serif;
+  color: var(--on-accent);
+  background: var(--accent);
+}
+.learn__body { padding: 0 12px 12px; }
+.learn p { margin: 0 0 9px; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.learn p:last-child { margin-bottom: 0; }
+.learn b { color: var(--ink); }
+.learn__here { padding: 9px 11px; border-radius: 12px; background: var(--well); }
+.learn--sheet { margin: 0; border: 0; background: none; }
+.learn--sheet p { font-size: 15.5px; }
+.learn .learn__value { font: 500 28px/1.1 var(--display); font-variant-numeric: tabular-nums; color: var(--ink); }
+.card__legend { margin-top: 14px; }
+.legend { margin: 0; padding: 0 12px 12px; }
+.legend dt { margin-top: 10px; font: 700 10.5px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+.legend dt:first-child { margin-top: 0; }
+.legend dd { margin: 3px 0 0; font-size: 13.5px; line-height: 1.42; color: var(--ink-2); }
 
 /* level & compass */
 
@@ -2119,17 +2170,25 @@ body.is-offline .wx-btn { opacity: 0.6; }
     gap: 7px;
     padding-top: 2px;
     grid-template-columns: minmax(320px, 1.25fr) minmax(0, 1fr) 108px;
-    grid-template-rows: auto auto auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
     grid-template-areas:
       "head  dial dist"
       "read  dial dist"
-      "strip wind dist"
+      "strip dial dist"
       "chips wind dist";
   }
   .solve.is-lefty {
     grid-template-columns: 108px minmax(0, 1fr) minmax(320px, 1.25fr);
-    grid-template-areas: "dist dial head" "dist dial read" "dist wind strip" "dist wind chips";
+    grid-template-areas: "dist dial head" "dist dial read" "dist dial strip" "dist wind chips";
   }
+  /* the solution card takes the spare height, numbers scale with the screen */
+  .solve .readout { display: flex; flex-direction: column; justify-content: space-between; }
+  .solve .readout .readout__outs { flex: 1; align-content: center; align-items: center; }
+  .solve .readout .big { font-size: clamp(40px, 12.5vh, 60px); }
+  .solve .readout .big.is-long { font-size: clamp(34px, 10.5vh, 52px); }
+  .solve .cell__val { font-size: 14.5px; }
+  .solve .cell__u { font-size: 8.5px; }
+  .dial-info__item { pointer-events: auto; }
   /* crosswind / headwind sit in the panel's lower corners, beside the clock */
   .dialbox { padding: 8px; }
   .dial-info { position: absolute; left: 12px; right: 12px; bottom: 9px; justify-content: space-between; padding: 0; pointer-events: none; }
@@ -2142,8 +2201,20 @@ body.is-offline .wx-btn { opacity: 0.6; }
   .big.is-long { font-size: 34px; }
   .readout__stats { margin-top: 7px; padding-top: 7px; }
   .cell { padding: 7px 1px 6px; }
-  .solve .chips-wrap, .solve.is-lefty .chips-wrap { margin: 0; align-self: end; }
-  .windbar { align-self: end; }
+  .solve .chips-wrap, .solve.is-lefty .chips-wrap { margin: 0; align-self: center; }
+  .windbar { align-self: center; }
+}
+
+/* small phones on their side: the middle column is narrow, so the wind bar goes back
+   to two rows and the conditions get a touch smaller */
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 740px) {
+  .windbar { flex-direction: column; align-items: stretch; padding: 5px 6px 6px; }
+  .windbar__head { flex-direction: row; justify-content: space-between; align-items: center; padding: 0 6px 5px; }
+  .wind-ruler { flex: none; }
+  .solve .cell__val { font-size: 13px; }
+  .solve .cell__u { font-size: 7.5px; }
+  .solve .readout .big { font-size: 40px; }
+  .solve .readout .big.is-long { font-size: 34px; }
 }
 
 @media (min-width: 600px) {

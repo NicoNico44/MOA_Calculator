@@ -67,6 +67,8 @@ export const AMMO_LIBRARY = [
   hornady('65-130-eldm', '130 gr ELD Match (bullet)', '6.5 Creedmoor', 130, 0.264, 0.279, 0.269, 2800, { kind: 'bullet', note: 'typical 6.5 CM MV' }),
   single('Federal', '65cm-130-berger', 'Gold Medal 130 gr Berger AR Hybrid OTM', '6.5 Creedmoor',
     { weightGr: 130, diameterIn: 0.264, lengthIn: null, dragModel: 'G7', bc: 0.287 }, 2825, 'Federal: G7 .287 (G1 .560)'),
+  single('Federal', '65cm-140-smk', 'Gold Medal 140 gr Sierra MatchKing', '6.5 Creedmoor',
+    { weightGr: 140, diameterIn: 0.264, lengthIn: null, dragModel: 'G7', bc: 0.261 }, 2675, 'Federal: G7 .261 (G1 .535) · GM65CRD1'),
   single('Berger', '65-140-hybrid', '140 gr Hybrid Target (bullet)', '6.5 Creedmoor',
     { weightGr: 140, diameterIn: 0.264, lengthIn: 1.407, dragModel: 'G7', bc: 0.311 }, 2700, 'Berger: G7 .311 (G1 .607) · typical 6.5 CM MV', 'bullet'),
   single('Sako', '65cm-120-powerhead-blade', 'Powerhead Blade 120 gr', '6.5 Creedmoor',

@@ -14,6 +14,7 @@ import { requestOrientation, watchOrientation, orientationSupported, sensorsAllo
 
 const HTTPS_ONLY = 'Motion and compass only work when the app is opened from an https:// address.';
 import { openRifleEditor } from './rifles.js';
+import { learnBlock, explain } from './learn.js';
 
 const env = () => store.get().env;
 const shot = () => store.get().shot;
@@ -33,6 +34,7 @@ export function editTemperature() {
     spacing: 12, labelStep: 10, majorStep: 10, midStep: 5,
     presets: [{ label: '0°', value: 0 }, { label: '32°', value: 32 }, { label: '59° std', value: 59 }, { label: '80°', value: 80 }, { label: '100°', value: 100 }],
     hint: 'Air temperature at the firing line. Also sets powder temperature for MV sensitivity.',
+    learn: learnBlock('temp'),
     onSave: (v) => setEnv((e) => { e.tempF = v; }),
   });
 }
@@ -46,6 +48,7 @@ export function editHumidity() {
     spacing: 12, labelStep: 10, majorStep: 10, midStep: 5,
     presets: [0, 25, 50, 75, 100].map((v) => ({ label: `${v}%`, value: v })),
     hint: 'Humid air is lighter than dry air. Effect is small: a few inches at 1000 yd.',
+    learn: learnBlock('humidity'),
     onSave: (v) => setEnv((e) => { e.humidity = v; }),
   });
 }
@@ -63,6 +66,7 @@ export function editAltitude() {
     hint: env().pressureType === 'sealevel'
       ? 'Converts your sea-level pressure to station pressure — keep it accurate.'
       : 'With station pressure, altitude only fine-tunes gravity. Density comes from pressure and temperature.',
+    learn: learnBlock('altitude'),
     onSave: (v) => setEnv((e) => { e.altitudeFt = v; }),
   });
 }
@@ -87,6 +91,7 @@ export function editPressure() {
     label: (v) => fixed(v, 1),
     presets: [{ label: '29.92 std', value: 29.92 }],
     hint: 'STATION is the absolute pressure where you stand (Kestrel “station”). SEA LEVEL is the weather-report value; it is converted with your altitude.',
+    learn: learnBlock('pressure'),
     onInput: paintEquiv,
     extra: (api) => {
       const seg = segmented([{ value: 'station', label: 'Station' }, { value: 'sealevel', label: 'Sea level' }], type, (next) => {
@@ -118,6 +123,7 @@ function infoRow(label, value, unit, onClick, note) {
 export function openEnvSheet() {
   const status = h('div', { class: 'env__status' });
   const content = h('div', { class: 'env' });
+  const daLearn = learnBlock('da'); // kept across re-renders so it stays open
   const updateBtn = h('button', { class: 'btn btn--primary btn--block', type: 'button', onclick: doUpdate },
     icon('pin'), h('span', null, 'Update from location + weather'));
 
@@ -156,12 +162,13 @@ export function openEnvSheet() {
           : sourceText,
         e.updatedAt ? (ago(e.updatedAt) === 'now' ? ' · just now' : ` · ${ago(e.updatedAt)} ago`) : null),
       h('div', { class: 'readings' },
-        reading('Density altitude', int(air.densityAltitudeFt), 'ft'),
-        reading('Air density', fixed(air.densityRatio * 100, 1), '% std'),
-        reading('Station', fixed(stationPressure(e), 2), 'inHg'),
-        reading('Sea level', fixed(seaLevelPressure(e), 2), 'inHg'),
-        reading('Speed of sound', int(air.soundFps), 'fps'),
-        reading('Density', fixed(air.density, 3), 'kg/m³')),
+        reading('Density altitude', int(air.densityAltitudeFt), 'ft', 'da'),
+        reading('Air density', fixed(air.densityRatio * 100, 1), '% std', 'airDensity'),
+        reading('Station', fixed(stationPressure(e), 2), 'inHg', 'pressure'),
+        reading('Sea level', fixed(seaLevelPressure(e), 2), 'inHg', 'pressure'),
+        reading('Speed of sound', int(air.soundFps), 'fps', 'soundSpeed'),
+        reading('Density', fixed(air.density, 3), 'kg/m³', 'airDensity')),
+      daLearn,
       h('button', { class: 'btn btn--ghost btn--block', type: 'button', onclick: () => { applyStandardAtmosphere(); toast('Standard atmosphere at this altitude.'); } },
         'Standard atmosphere at this altitude'),
       h('h3', { class: 'section-title' }, 'Location & bearing'),
@@ -181,8 +188,9 @@ export function openEnvSheet() {
     );
   }
 
-  function reading(label, value, unit) {
-    return h('div', { class: 'reading' }, h('span', { class: 'micro' }, label), h('span', { class: 'reading__v' }, value, h('span', { class: 'reading__u' }, unit)));
+  function reading(label, value, unit, key) {
+    return h('button', { class: 'reading', type: 'button', onclick: () => explain(key, `${value} ${unit}`), 'aria-label': `${label} ${value} ${unit}. What is this?` },
+      h('span', { class: 'micro' }, label), h('span', { class: 'reading__v' }, value, h('span', { class: 'reading__u' }, unit)));
   }
 
   render();
@@ -209,6 +217,7 @@ export function openAngleSheet() {
     format: (v) => fixed(v, 1),
     presets: [-30, -15, 0, 15, 30].map((v) => ({ label: `${v > 0 ? '+' : ''}${v}°`, value: v })),
     hint: 'Line of sight to the target: + uphill, − downhill. Both hit high on a level-zeroed rifle.',
+    learn: learnBlock('angle'),
     extra: (api) => levelPanel((deg) => api.setValue(Math.round(deg * 2) / 2), api),
     onSave: (v) => store.update((s) => { s.shot.lookAngleDeg = v; }),
   });
@@ -315,6 +324,7 @@ export function openWindSheet() {
     format: (v) => fixed(v, 1),
     presets: [0, 2.5, 5, 7.5, 10, 15, 20].map((v) => ({ label: String(v), value: v })),
     hint: 'Average wind speed across the range. Set the direction on the clock below.',
+    learn: learnBlock('wind'),
     extra: () => {
       const grid = h('div', { class: 'clockgrid', role: 'radiogroup', 'aria-label': 'Wind direction' });
       const paint = () => {
@@ -362,6 +372,7 @@ export function openTargetSheet() {
     format: (v) => fixed(v, 1),
     presets: [{ label: 'Off', value: 0 }, { label: '2 walk', value: 2 }, { label: '3', value: 3 }, { label: '5', value: 5 }, { label: '8 trot', value: 8 }, { label: '15 run', value: 15 }],
     hint: 'Crossing speed of the target. Lead is the hold in the direction it moves.',
+    learn: learnBlock('lead'),
     extra: () => h('div', { class: 'num__extra' }, segmented(
       [{ value: -1, label: '◂ Moving left' }, { value: 1, label: 'Moving right ▸' }], dir, (v) => { dir = v; }, { label: 'Target direction' })),
     onSave: (v) => store.update((s) => { s.shot.targetSpeedMph = v ? dir * v : 0; }),
@@ -381,6 +392,7 @@ export function openDistanceSheet() {
     label: (v) => String(v),
     presets: s0.settings.distances.slice(0, 12).map((v) => ({ label: String(v), value: v })),
     hint: 'Line-of-sight distance from your rangefinder.',
+    learn: learnBlock('distance'),
     extra: (api) => h('div', { class: 'num__extra' }, h('button', {
       class: 'btn btn--ghost btn--block',
       type: 'button',

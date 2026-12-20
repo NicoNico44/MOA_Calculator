@@ -22,6 +22,7 @@ import { tapHaptic } from './haptics.js';
  * @param {Array<{label:string,value:number}>} [o.presets]
  * @param {string} [o.hint]
  * @param {(api:object)=>Node} [o.extra] extra content under the ruler
+ * @param {Node} [o.learn] a "What is this?" panel shown under the hint
  * @param {(v:number)=>void} [o.onInput] called whenever the shown value changes
  * @param {(v:number)=>void} o.onSave
  * @param {boolean} [o.allowEmpty] show a "Clear" button that saves null
@@ -160,7 +161,7 @@ export function editNumber(o) {
     : null;
 
   const body = h('div', { class: 'num' },
-    display, hintEl, ruler.el, presets,
+    display, hintEl, o.learn || null, ruler.el, presets,
     o.extra ? o.extra(api) : null,
     clearBtn,
     keypad);

@@ -27,7 +27,7 @@ export function newRifle(overrides = {}) {
     mvTempSens: 0,        // fps per °F of powder temperature
     mvTempRefF: 59,       // temperature the MV was chronographed at
     zeroRangeYd: 100,
-    sightHeightIn: 1.75,
+    sightHeightIn: 2,
     twistIn: 8,
     twistDir: 'R',
     windOffsetMoa: 0,     // constant windage correction, + right (stored in MOA)

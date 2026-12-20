@@ -16,6 +16,7 @@ import {
   openEnvSheet, editTemperature, editPressure, editHumidity, editAltitude,
   openAngleSheet, openWindSheet, openTargetSheet, openRiflePicker, openDistanceSheet,
 } from './sheets.js';
+import { explain } from './learn.js';
 
 function arrow(dir) {
   // small solid triangle; dir: up | down | left | right
@@ -28,12 +29,18 @@ function arrow(dir) {
   return s('svg', { viewBox: '0 0 12 12', class: 'tri', 'aria-hidden': 'true' }, s('path', { d }));
 }
 
-function stat(label) {
+function stat(label, key) {
   const v = h('span', { class: 'stat__v' });
   const u = h('span', { class: 'stat__u' });
-  const el = h('div', { class: 'stat' }, h('span', { class: 'micro' }, label), h('span', { class: 'stat__val' }, v, u));
+  // tap a readout to learn what it means
+  const el = h('button', { class: 'stat stat--info', type: 'button', 'aria-label': `${label}. What is this?`,
+    onclick: () => explain(key, `${v.textContent} ${u.textContent}`.trim()) },
+  h('span', { class: 'micro' }, label), h('span', { class: 'stat__val' }, v, u));
   return { el, v, u };
 }
+
+// badge text → glossary entry
+const BADGE_INFO = { Transonic: 'transonic', Subsonic: 'subsonic' };
 
 function cell(label, onclick, aria) {
   const v = h('span', { class: 'cell__v' });
@@ -64,17 +71,19 @@ export function createSolveView() {
   const windDir = h('span', { class: 'dirpill dirpill--wind' });
   const windSub = h('div', { class: 'out__sub' });
 
-  const elevBox = h('div', { class: 'out out--elev' },
+  const elevBox = h('div', { class: 'out out--elev', role: 'button', tabindex: '0', 'aria-label': 'Elevation. What is this?',
+    onclick: () => explain('elevation', `${elevVal.textContent} ${elevSub.textContent}`.trim()) },
     h('div', { class: 'out__label' }, h('i', { class: 'led led--elev' }), h('span', { class: 'micro' }, 'Elevation'), elevDir),
     h('div', { class: 'out__main' }, elevVal), elevSub);
-  const windBox = h('div', { class: 'out out--wind' },
+  const windBox = h('div', { class: 'out out--wind', role: 'button', tabindex: '0', 'aria-label': 'Windage. What is this?',
+    onclick: () => explain('windage', `${windDir.textContent} ${windVal.textContent} ${windSub.textContent}`.trim()) },
     h('div', { class: 'out__label' }, h('i', { class: 'led led--wind' }), h('span', { class: 'micro' }, 'Windage'), windDir),
     h('div', { class: 'out__main' }, windVal), windSub);
 
-  const sVel = stat('Velocity');
-  const sEnergy = stat('Energy');
-  const sTof = stat('Time');
-  const sDrop = stat('Drop');
+  const sVel = stat('Velocity', 'velocity');
+  const sEnergy = stat('Energy', 'energy');
+  const sTof = stat('Time', 'time');
+  const sDrop = stat('Drop', 'drop');
   const leadV = h('span', { class: 'stat__v' });
   const leadU = h('span', { class: 'stat__u' });
   const leadBtn = h('button', { class: 'stat stat--btn', type: 'button', onclick: () => openTargetSheet(), 'aria-label': 'Moving target lead' },
@@ -332,7 +341,12 @@ export function createSolveView() {
     const badgeKey = badgeList.map((b) => b.join(':')).join('|');
     if (badges.dataset.key !== badgeKey) {
       badges.dataset.key = badgeKey;
-      badges.replaceChildren(...badgeList.map(([tone, text]) => h('span', { class: `badge badge--${tone}` }, text)));
+      badges.replaceChildren(...badgeList.map(([tone, text]) => {
+        const key = BADGE_INFO[text] || (text.includes('Sg') ? 'sg' : null);
+        return key
+          ? h('button', { class: `badge badge--${tone}`, type: 'button', 'aria-label': `${text}. What is this?`, onclick: () => explain(key, text) }, text)
+          : h('span', { class: `badge badge--${tone}` }, text);
+      }));
     }
     toggleClass(readout, 'is-error', !!error);
 
@@ -344,9 +358,11 @@ export function createSolveView() {
     dial.setReadout(fixed(shot.windMph, shot.windMph % 1 ? 1 : 0), `FROM ${clockText(shot.windFromDeg)}`,
       `Wind from ${clockText(shot.windFromDeg)} o'clock`);
     windInfo.replaceChildren(
-      h('span', { class: 'dial-info__item' }, h('span', { class: 'micro' }, 'Cross'), h('b', null, fixed(Math.abs(cross), 1)),
+      h('button', { class: 'dial-info__item', type: 'button', onclick: () => explain('cross', `${fixed(Math.abs(cross), 1)} mph`) },
+        h('span', { class: 'micro' }, 'Cross'), h('b', null, fixed(Math.abs(cross), 1)),
         Math.abs(cross) >= 0.05 ? arrow(cross > 0 ? 'left' : 'right') : null),
-      h('span', { class: 'dial-info__item' }, h('span', { class: 'micro' }, Math.abs(head) < 0.05 ? 'Head' : head > 0 ? 'Head' : 'Tail'), h('b', null, fixed(Math.abs(head), 1))),
+      h('button', { class: 'dial-info__item', type: 'button', onclick: () => explain('head', `${fixed(Math.abs(head), 1)} mph ${head < -0.05 ? 'tail' : 'head'}wind`) },
+        h('span', { class: 'micro' }, Math.abs(head) < 0.05 ? 'Head' : head > 0 ? 'Head' : 'Tail'), h('b', null, fixed(Math.abs(head), 1))),
     );
     setText(windSpeedV, fixed(shot.windMph, 1));
     setText(windCross, `${clockText(shot.windFromDeg)}`);
