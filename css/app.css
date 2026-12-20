@@ -1,8 +1,9 @@
 /* MOA — long-range ballistic solver
    Visual language: frosted-glass instruments floating over a soft aurora,
    hairline "ink" linework (rulers, dial rings, dotted orbits) and light,
-   large numerals. Three themes: Night (default dark), Day (sunlight, blue
-   ink on paper), Red (night vision: no glows, nothing but red). */
+   large numerals. Themes: Night (default dark), Day (sunlight, blue ink on
+   paper), Red (night vision: no glows, nothing but red), Blaze (black with
+   blaze-orange highlights) and Blaze Light (its inverse). */
 
 :root {
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
@@ -149,6 +150,98 @@
   --glow: 0;
   --big-weight: 500;
   color-scheme: dark;
+}
+
+/* Blaze: palette #E85002 orange, #000 / #333 / #646464 / #A7A7A7 / #F9F9F9,
+   gradient #C10801 → #F16001 → #D9C3AB */
+[data-theme="blaze"] {
+  --bg: #050505;
+  --bg-2: #000;
+  --aura-1: rgba(241, 96, 1, 0.16);
+  --aura-2: rgba(193, 8, 1, 0.15);
+  --aura-3: rgba(232, 80, 2, 0.11);
+  --panel: rgba(255, 255, 255, 0.045);
+  --panel-2: rgba(255, 255, 255, 0.07);
+  --panel-3: rgba(255, 255, 255, 0.11);
+  --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+  --glass-line: rgba(255, 255, 255, 0.08);
+  --glass-hi: rgba(255, 255, 255, 0.06);
+  --solid: #141414;
+  --solid-2: #1c1c1c;
+  --sheet: #121212;
+  --well: #070707;
+  --lens: #1d1d1d;
+  --dial-face: rgba(255, 255, 255, 0.02);
+  --scrim: rgba(0, 0, 0, 0.55);
+  --ink: #f9f9f9;
+  --ink-2: #d6d6d6;
+  --dim: #a7a7a7;
+  --faint: #646464;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.15);
+  --elev: #f16001;
+  --wind: #ff9a4d;
+  --env: #e85002;
+  --angle: #ffb27a;
+  --warn: #ffc864;
+  --danger: #ff4d3d;
+  --ok: #f16001;
+  --accent: var(--elev);
+  --on-accent: #0a0a0a;
+  --elev-grad: linear-gradient(135deg, #f16001, #c10801);
+  --wind-grad: linear-gradient(135deg, #ffb377, #e85002);
+  --tick: rgba(249, 249, 249, 0.24);
+  --tick-major: rgba(249, 249, 249, 0.78);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  --glow: 0.6;
+  --big-weight: 300;
+  color-scheme: dark;
+}
+
+[data-theme="blaze-light"] {
+  --bg: #f2f2f2;
+  --bg-2: #e9e9e9;
+  --aura-1: rgba(241, 96, 1, 0.16);
+  --aura-2: rgba(217, 195, 171, 0.55);
+  --aura-3: rgba(232, 80, 2, 0.13);
+  --panel: rgba(255, 255, 255, 0.6);
+  --panel-2: rgba(255, 255, 255, 0.8);
+  --panel-3: rgba(255, 255, 255, 0.96);
+  --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.66));
+  --glass-line: rgba(0, 0, 0, 0.08);
+  --glass-hi: rgba(255, 255, 255, 0.95);
+  --solid: #fafafa;
+  --solid-2: #efefef;
+  --sheet: #f7f7f7;
+  --well: #ebebeb;
+  --lens: #ffffff;
+  --dial-face: rgba(255, 255, 255, 0.6);
+  --scrim: rgba(0, 0, 0, 0.25);
+  --ink: #0a0a0a;
+  --ink-2: #333333;
+  --dim: #646464;
+  --faint: #a7a7a7;
+  --line: rgba(0, 0, 0, 0.09);
+  --line-2: rgba(0, 0, 0, 0.17);
+  --elev: #d94a00;
+  --wind: #9e3300;
+  --env: #e85002;
+  --angle: #c24a12;
+  --warn: #9a6100;
+  --danger: #c10801;
+  --ok: #d94a00;
+  --accent: var(--elev);
+  --on-accent: #fff;
+  --elev-grad: linear-gradient(135deg, #f16001, #c10801);
+  --wind-grad: linear-gradient(135deg, #e85002, #8f2c00);
+  --tick: rgba(0, 0, 0, 0.28);
+  --tick-major: rgba(0, 0, 0, 0.86);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.14);
+  --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --glow: 0;
+  --big-weight: 400;
+  color-scheme: light;
 }
 
 /* ---------- base ---------- */
@@ -377,6 +470,15 @@ body.is-offline .wx-btn { opacity: 0.6; }
     radial-gradient(85% 120% at 100% 0%, color-mix(in srgb, var(--wind) calc(var(--glow) * 24%), transparent), transparent 62%),
     var(--glass);
 }
+[data-theme="blaze-light"] .readout {
+  background:
+    radial-gradient(85% 120% at 0% 0%, rgba(241, 96, 1, 0.16), transparent 62%),
+    radial-gradient(85% 120% at 100% 0%, rgba(217, 195, 171, 0.42), transparent 62%),
+    var(--glass);
+}
+/* Blaze themes: the solution itself is the orange */
+[data-theme^="blaze"] .big--elev { color: var(--elev); }
+[data-theme^="blaze"] .big--wind { color: var(--wind); }
 [data-theme="day"] .readout {
   background:
     radial-gradient(85% 120% at 0% 0%, rgba(255, 170, 130, 0.32), transparent 62%),
@@ -650,8 +752,12 @@ body.is-offline .wx-btn { opacity: 0.6; }
 
 /* chips */
 
-.chips-wrap { flex: none; margin: 0 -10px; }
+.chips-wrap { flex: none; margin: 0 -10px; display: flex; align-items: center; }
 .chips {
+  flex: 1 1 auto;
+  min-width: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
   display: flex;
   gap: 6px;
   overflow-x: auto;
@@ -683,6 +789,66 @@ body.is-offline .wx-btn { opacity: 0.6; }
 .chip.is-on { background: var(--ink); border-color: var(--ink); color: var(--bg); box-shadow: none; }
 .chip--add { color: var(--dim); border-style: dashed; border-color: var(--line-2); background: transparent; box-shadow: none; }
 .chip--add .ico { width: 14px; height: 14px; }
+
+/* pinned beside the quick distances: + saves the current distance, − removes it */
+.chip-save {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: 2px 10px 0 2px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px dashed var(--line-2);
+  color: var(--accent);
+}
+.chip-save.is-saved { border-style: solid; border-color: var(--glass-line); background: var(--glass); color: var(--dim); }
+.chip-save__ico { display: grid; place-items: center; }
+.chip-save .ico { width: 17px; height: 17px; stroke-width: 2.2; }
+
+/* theme picker: one mini swatch per theme */
+.themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.theme-opt {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 6px 8px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font: 500 12.5px/1 var(--display);
+  color: var(--ink-2);
+}
+.theme-opt.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); color: var(--ink); }
+.theme-opt__sw {
+  position: relative;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--sw-bg);
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  overflow: hidden;
+}
+.theme-opt__sw::before {         /* a big numeral stand-in */
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  width: 26px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--sw-a);
+}
+.theme-opt__sw::after {          /* a hairline ruler and second highlight */
+  content: "";
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 9px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--sw-ink) 0 55%, transparent 55% 62%, var(--sw-b) 62%);
+  opacity: 0.85;
+}
 .chip--del { padding-right: 4px; }
 .chip__x {
   display: inline-flex;
@@ -1574,6 +1740,8 @@ body.is-offline .wx-btn { opacity: 0.6; }
 .toast__action { font-weight: 700; color: var(--accent); white-space: nowrap; }
 [data-theme="night"] .toast__action { color: #d9481f; }
 [data-theme="day"] .toast__action { color: #ff9a6b; }
+[data-theme="blaze"] .toast__action { color: #d94a00; }
+[data-theme="blaze-light"] .toast__action { color: #ff7a2e; }
 .toast--warn { background: var(--warn); color: #1a1205; }
 .toast--warn .toast__action { color: #1a1205; text-decoration: underline; }
 [data-theme="red"] .toast { background: #2a0805; color: var(--ink); border: 1px solid var(--line-2); }
@@ -1587,6 +1755,7 @@ body.is-offline .wx-btn { opacity: 0.6; }
   .readout__stats { margin-top: 9px; padding-top: 8px; }
   .cell { padding: 8px 1px 7px; }
   .chip { height: 34px; }
+  .chip-save { width: 34px; height: 34px; }
   .wind-ruler { height: 44px; margin-top: 5px; }
 }
 

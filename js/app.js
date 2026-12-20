@@ -11,7 +11,7 @@ import { setHapticsEnabled } from './ui/haptics.js';
 
 setHapticsEnabled(store.get().settings.haptics !== false);
 
-const THEME_COLORS = { night: '#0b0d12', day: '#ecebe6', red: '#000000' };
+const THEME_COLORS = { night: '#0b0d12', day: '#ecebe6', red: '#000000', blaze: '#050505', 'blaze-light': '#f2f2f2' };
 
 const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 

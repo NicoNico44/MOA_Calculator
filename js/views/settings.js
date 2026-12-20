@@ -5,7 +5,29 @@ import { segmented, toggle, toast } from '../ui/sheet.js';
 import { editNumber } from '../ui/numberSheet.js';
 import { store, defaultState, normalizeState } from '../store.js';
 import { APP_VERSION } from '../version.js';
-import { hapticsAvailable } from '../ui/haptics.js';
+import { hapticsAvailable, tapHaptic } from '../ui/haptics.js';
+
+const THEMES = [
+  { value: 'auto', label: 'Auto', bg: 'linear-gradient(135deg, #0b0d12 50%, #ecebe6 50%)', ink: '#8c93a3', a: '#ff8a5c', b: '#5fd0ff' },
+  { value: 'night', label: 'Night', bg: '#0b0d12', ink: '#f2f4f8', a: '#ff8a5c', b: '#5fd0ff' },
+  { value: 'day', label: 'Day', bg: '#ecebe6', ink: '#0e1222', a: '#dc4f2a', b: '#2347d6' },
+  { value: 'red', label: 'Red', bg: '#000000', ink: '#a32b20', a: '#ff4b3a', b: '#ff8062' },
+  { value: 'blaze', label: 'Blaze', bg: '#050505', ink: '#f9f9f9', a: '#f16001', b: '#ff9a4d' },
+  { value: 'blaze-light', label: 'Blaze Light', bg: '#f2f2f2', ink: '#0a0a0a', a: '#e85002', b: '#9e3300' },
+];
+
+function themePicker(value, onChange) {
+  return h('div', { class: 'themes', role: 'radiogroup', 'aria-label': 'Theme' },
+    THEMES.map((t) => tapHaptic(h('button', {
+      class: `theme-opt ${t.value === value ? 'is-on' : ''}`,
+      type: 'button',
+      role: 'radio',
+      'aria-checked': t.value === value ? 'true' : 'false',
+      onclick: () => onChange(t.value),
+    },
+    h('span', { class: 'theme-opt__sw', 'aria-hidden': 'true', style: { '--sw-bg': t.bg, '--sw-ink': t.ink, '--sw-a': t.a, '--sw-b': t.b } }),
+    t.label))));
+}
 
 export function createSettingsView({ offlineStatus, isStandalone }) {
   const root = h('div', { class: 'screen page settings' });
@@ -21,9 +43,8 @@ export function createSettingsView({ offlineStatus, isStandalone }) {
       h('h3', { class: 'section-title' }, 'Appearance'),
       h('div', { class: 'group' },
         h('div', { class: 'row row--stack' }, h('span', { class: 'row__label' }, 'Theme',
-          h('span', { class: 'row__note' }, 'Day for sunlight, Red keeps night vision.')),
-        segmented([{ value: 'auto', label: 'Auto' }, { value: 'night', label: 'Night' }, { value: 'day', label: 'Day' }, { value: 'red', label: 'Red' }],
-          st.theme, (v) => set((x) => { x.theme = v; }), { label: 'Theme' })),
+          h('span', { class: 'row__note' }, 'Day and Blaze Light for sunlight, Red keeps night vision, Auto follows the phone.')),
+        themePicker(st.theme, (v) => set((x) => { x.theme = v; }))),
         h('div', { class: 'row' }, h('span', { class: 'row__label' }, 'Distance ruler side'),
           segmented([{ value: 'left', label: 'Left' }, { value: 'right', label: 'Right' }], st.handed, (v) => set((x) => { x.handed = v; }), { label: 'Distance ruler side', small: true })),
         h('div', { class: 'row' }, h('span', { class: 'row__label' }, 'Wind clock steps'),

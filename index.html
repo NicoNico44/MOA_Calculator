@@ -8,7 +8,10 @@
   <meta name="color-scheme" content="dark light">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!-- No apple-mobile-web-app-status-bar-style: WebKit deprecated "black-translucent",
+       and on iOS 26.1+/27 it leaves Home Screen apps a status-bar-tall strip short at the
+       bottom (WebKit bugs 301994, 313800). Without it the status bar takes the page's
+       color and the page runs to the bottom edge. iOS reads this when the icon is added. -->
   <meta name="apple-mobile-web-app-title" content="MOA">
   <meta name="format-detection" content="telephone=no">
   <link rel="manifest" href="manifest.webmanifest">

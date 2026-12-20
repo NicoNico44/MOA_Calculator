@@ -57,10 +57,10 @@ export function createSolveView() {
   const header = h('header', { class: 'solve__head' }, rifleBtn, wxBtn);
 
   // ---------- readout ----------
-  const elevVal = h('span', { class: 'big' });
+  const elevVal = h('span', { class: 'big big--elev' });
   const elevDir = h('span', { class: 'dirpill dirpill--elev' });
   const elevSub = h('div', { class: 'out__sub' });
-  const windVal = h('span', { class: 'big' });
+  const windVal = h('span', { class: 'big big--wind' });
   const windDir = h('span', { class: 'dirpill dirpill--wind' });
   const windSub = h('div', { class: 'out__sub' });
 
@@ -148,19 +148,44 @@ export function createSolveView() {
           b.dataset.v = String(v);
           return b;
         }),
-        list.includes(d)
-          ? null
-          : h('button', {
-            class: 'chip chip--add',
-            type: 'button',
-            'aria-label': `Save ${d} yards as a quick distance`,
-            onclick: () => store.update((st) => {
-              st.settings.distances = [...new Set([...st.settings.distances, st.shot.distanceYd])].sort((a, b) => a - b);
-            }),
-          }, icon('plus'), String(d)),
       );
     }
     for (const b of chips.children) { tapHaptic(b); toggleClass(b, 'is-on', b.dataset.v === String(d)); }
+    const saved = list.includes(d);
+    if (presetBtn.dataset.saved !== String(saved) || presetBtn.dataset.d !== String(d)) {
+      presetBtn.dataset.saved = String(saved);
+      presetBtn.dataset.d = String(d);
+      toggleClass(presetBtn, 'is-saved', saved);
+      presetBtn.setAttribute('aria-label', saved ? `Remove ${d} yards from quick distances` : `Save ${d} yards as a quick distance`);
+      presetIco.replaceChildren(icon(saved ? 'minus' : 'plus'));
+    }
+  }
+
+  // + saves the current distance as a quick distance; − removes it (with Undo)
+  const sortedWith = (list, v) => [...new Set([...list, v])].sort((a, b) => a - b);
+  const presetIco = h('span', { class: 'chip-save__ico' });
+  const presetBtn = tapHaptic(h('button', { class: 'chip-save', type: 'button', onclick: togglePreset }, presetIco));
+  function togglePreset() {
+    const st = store.get();
+    const d = st.shot.distanceYd;
+    if (st.settings.distances.includes(d)) {
+      if (st.settings.distances.length <= 1) { toast('Keep at least one quick distance.'); return; }
+      store.update((x) => { x.settings.distances = x.settings.distances.filter((v) => v !== d); });
+      toast(`Removed ${d} yd from quick distances`, {
+        action: 'Undo',
+        onAction: () => store.update((x) => { x.settings.distances = sortedWith(x.settings.distances, d); }),
+      });
+    } else {
+      store.update((x) => { x.settings.distances = sortedWith(x.settings.distances, d); });
+      toast(`Saved ${d} yd as a quick distance`, {
+        action: 'Undo',
+        onAction: () => store.update((x) => { x.settings.distances = x.settings.distances.filter((v) => v !== d); }),
+      });
+      requestAnimationFrame(() => {
+        const chip = chips.querySelector(`[data-v="${d}"]`);
+        if (chip) chip.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      });
+    }
   }
 
   function jumpTo(v) {
@@ -194,7 +219,7 @@ export function createSolveView() {
       h('span', { class: 'windbar__read' }, windSpeedV, h('span', { class: 'windbar__u' }, 'MPH'), windCross)),
     windRuler.el);
 
-  const root = h('div', { class: 'screen solve' }, header, readout, strip, main, h('div', { class: 'chips-wrap' }, chips), windBar);
+  const root = h('div', { class: 'screen solve' }, header, readout, strip, main, h('div', { class: 'chips-wrap' }, chips, presetBtn), windBar);
 
   // ---------- behaviour ----------
   async function doRefresh() {

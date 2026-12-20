@@ -71,7 +71,7 @@ export function defaultState() {
   return {
     v: 1,
     settings: {
-      theme: 'auto',            // auto | night | day | red
+      theme: 'auto',            // auto | night | day | red | blaze | blaze-light
       showClicks: true,
       corrections: { spinDrift: true, aeroJump: true, coriolis: true },
       keepAwake: true,

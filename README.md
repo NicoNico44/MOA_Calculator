@@ -16,6 +16,7 @@ It starts with this rifle profile, which you can edit or add to on the **Rifles*
 
 1. Put this folder on any **HTTPS** static host. On GitHub Pages: repository **Settings → Pages → Deploy from a branch → `main` / root**. The `.nojekyll` file is already here.
 2. Open the address in **Safari**, tap **Share → Add to Home Screen**. On iOS 26 "Open as Web App" is on by default.
+   If an older install shows an empty strip at the bottom, delete the icon and add it again: iOS reads the status-bar setting only when the icon is added.
 3. Open it once with signal so it can store itself. After that it runs in airplane mode.
 
 Offline storage needs HTTPS (or `localhost`): opening the files over plain `http://` from another computer on your Wi-Fi works online but won't install offline.
@@ -30,7 +31,8 @@ Offline storage needs HTTPS (or `localhost`): opening the files over plain `http
 - **Moving target**: tap **Lead**.
 - **Card**: a printable range card for the current conditions, with transonic and subsonic rows marked.
 - **Rifles**: profiles, ammunition library (Hornady, Federal, Berger, Sako, Lapua) or a custom bullet, scope units and click value, zero conditions, offsets, and **truing**.
-- **Themes**: Night, Day (for sunlight) and Red (keeps your night vision).
+- **Themes**: Night, Day (for sunlight), Red (keeps your night vision), Blaze (black with blaze-orange highlights) and Blaze Light (its light version). Auto follows the phone's light/dark setting.
+- **Quick distances**: the round button after the distance chips saves the current distance (**+**) or removes it when it's already saved (**−**). Settings → Distances lists them all.
 
 ## Accuracy
 
