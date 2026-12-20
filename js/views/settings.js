@@ -14,6 +14,9 @@ const THEMES = [
   { value: 'red', label: 'Red', bg: '#000000', ink: '#a32b20', a: '#ff4b3a', b: '#ff8062' },
   { value: 'blaze', label: 'Blaze', bg: '#050505', ink: '#f9f9f9', a: '#f16001', b: '#ff9a4d' },
   { value: 'blaze-light', label: 'Blaze Light', bg: '#f2f2f2', ink: '#0a0a0a', a: '#e85002', b: '#9e3300' },
+  { value: 'mint', label: 'Mint', bg: 'linear-gradient(135deg, #d8f3dc, #95d5b2)', ink: '#081c15', a: '#2d6a4f', b: '#52b788' },
+  { value: 'army', label: 'Army', bg: 'linear-gradient(135deg, #16130b, #2b3119)', ink: '#f4edda', a: '#e8dcaa', b: '#b5b399' },
+  { value: 'neon', label: 'Neon', bg: '#0b0716', ink: '#ffffff', a: 'linear-gradient(90deg, #fccd03, #ff5097)', b: '#63d6ff' },
 ];
 
 function themePicker(value, onChange) {
@@ -43,7 +46,7 @@ export function createSettingsView({ offlineStatus, isStandalone }) {
       h('h3', { class: 'section-title' }, 'Appearance'),
       h('div', { class: 'group' },
         h('div', { class: 'row row--stack' }, h('span', { class: 'row__label' }, 'Theme',
-          h('span', { class: 'row__note' }, 'Day and Blaze Light for sunlight, Red keeps night vision, Auto follows the phone.')),
+          h('span', { class: 'row__note' }, 'Day, Blaze Light and Mint for sunlight, Red keeps night vision, Auto follows the phone.')),
         themePicker(st.theme, (v) => set((x) => { x.theme = v; }))),
         h('div', { class: 'row' }, h('span', { class: 'row__label' }, 'Distance ruler side'),
           segmented([{ value: 'left', label: 'Left' }, { value: 'right', label: 'Right' }], st.handed, (v) => set((x) => { x.handed = v; }), { label: 'Distance ruler side', small: true })),

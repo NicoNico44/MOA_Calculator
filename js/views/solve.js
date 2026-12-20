@@ -125,12 +125,11 @@ export function createSolveView() {
     className: 'dist-ruler',
     onChange: (v) => store.update((st) => { st.shot.distanceYd = v; }),
   });
-  const distBox = h('div', { class: 'dist' },
+  const distBox = h('div', { class: 'panel dist' },
     h('button', { class: 'dist__head', type: 'button', onclick: () => openDistanceSheet() }, h('span', { class: 'micro' }, 'Distance'), icon('edit', 'dist__edit')),
     distRuler.el);
 
-  const dialBox = h('div', { class: 'dialbox' }, dial.el, windInfo);
-  const main = h('section', { class: 'panel stage' }, dialBox, distBox);
+  const dialBox = h('section', { class: 'panel dialbox' }, dial.el, windInfo);
 
   // ---------- saved distances ----------
   const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Saved distances' });
@@ -219,7 +218,7 @@ export function createSolveView() {
       h('span', { class: 'windbar__read' }, windSpeedV, h('span', { class: 'windbar__u' }, 'MPH'), windCross)),
     windRuler.el);
 
-  const root = h('div', { class: 'screen solve' }, header, readout, strip, main, h('div', { class: 'chips-wrap' }, chips, presetBtn), windBar);
+  const root = h('div', { class: 'screen solve' }, header, readout, strip, dialBox, distBox, h('div', { class: 'chips-wrap' }, chips, presetBtn), windBar);
 
   // ---------- behaviour ----------
   async function doRefresh() {

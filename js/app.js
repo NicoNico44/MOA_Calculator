@@ -11,7 +11,7 @@ import { setHapticsEnabled } from './ui/haptics.js';
 
 setHapticsEnabled(store.get().settings.haptics !== false);
 
-const THEME_COLORS = { night: '#0b0d12', day: '#ecebe6', red: '#000000', blaze: '#050505', 'blaze-light': '#f2f2f2' };
+const THEME_COLORS = { night: '#0b0d12', day: '#ecebe6', red: '#000000', blaze: '#050505', 'blaze-light': '#f2f2f2', mint: '#d8f3dc', army: '#16130b', neon: '#0b0716' };
 
 const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
@@ -133,21 +133,31 @@ function registerServiceWorker() {
     const markReady = () => setSwState('ready');
     if (reg.active) markReady(); else setSwState('installing');
     navigator.serviceWorker.ready.then(markReady);
+    let waiting = null;
+    const offerUpdate = (worker) => {
+      waiting = worker;
+      toast('An update is ready.', {
+        action: 'Reload',
+        timeout: 0,
+        onAction: () => { updateRequested = true; worker.postMessage({ type: 'SKIP_WAITING' }); },
+      });
+    };
+    if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(reg.waiting);
     reg.addEventListener('updatefound', () => {
       const nw = reg.installing;
       if (!nw) return;
       nw.addEventListener('statechange', () => {
-        if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-          toast('An update is ready.', {
-            action: 'Reload',
-            timeout: 0,
-            onAction: () => { updateRequested = true; nw.postMessage({ type: 'SKIP_WAITING' }); },
-          });
-        }
+        if (nw.state === 'installed' && navigator.serviceWorker.controller) offerUpdate(nw);
       });
     });
-    // check for updates when the app comes back to the foreground
     document.addEventListener('visibilitychange', () => {
+      // An update nobody tapped goes in while the app is out of sight, so it never interrupts a shot.
+      if (document.visibilityState === 'hidden' && waiting) {
+        updateRequested = true;
+        waiting.postMessage({ type: 'SKIP_WAITING' });
+        waiting = null;
+      }
+      // check for updates when the app comes back to the foreground
       if (document.visibilityState === 'visible') reg.update().catch(() => {});
     });
   }).catch(() => setSwState('error'));
@@ -167,6 +177,27 @@ applyTheme();
 route();
 syncWakeLock();
 registerServiceWorker();
+setTimeout(checkOldInstall, 1500);
+
+// An icon added while the old full-screen status bar setting was live keeps it, and on
+// iOS 26+ that leaves a strip at the bottom. Such an install has the page running under
+// the status bar (a top safe-area inset in portrait); a current one starts below it.
+function checkOldInstall() {
+  const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  if (!standalone || innerWidth > innerHeight) return;
+  try { if (localStorage.getItem('moa.oldInstallNoted')) return; } catch { return; }
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';
+  document.body.append(probe);
+  const top = probe.offsetHeight;
+  probe.remove();
+  if (top < 20) return;
+  toast('This Home Screen icon was added with an older setting that leaves a gap at the bottom. Delete the icon and add it again from Safari.', {
+    action: 'OK',
+    timeout: 0,
+    onAction: () => { try { localStorage.setItem('moa.oldInstallNoted', '1'); } catch { /* private mode */ } },
+  });
+}
 
 // Pull fresh conditions when it is worth it (see autoRefreshConditions): at
 // launch, on returning to the app, when signal comes back, and every few

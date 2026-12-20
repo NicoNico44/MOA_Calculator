@@ -3,7 +3,7 @@
 // API) goes straight to the network and is never cached.
 // VERSION and ASSETS are written by tools/build-sw.py — run it after changing files.
 
-const VERSION = '1.0.0-3cafa8f62a';
+const VERSION = '1.0.0-7a9e0b09ed';
 const CACHE = `moa-${VERSION}`;
 const ASSETS = [
   './',
@@ -74,15 +74,20 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (req.mode === 'navigate') {
+    // Network first, so a newly published page (and the Home Screen settings in it) is what
+    // iOS sees; the cached page answers offline or when the signal is too slow.
     event.respondWith((async () => {
+      try {
+        const res = await Promise.race([
+          fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('slow')), 1800)),
+        ]);
+        if (res.ok) return res;
+      } catch { /* offline or slow: fall back to the cached page */ }
       const cache = await caches.open(CACHE);
       const shell = await cache.match('./index.html');
       if (shell) return shell;
-      try {
-        return await fetch(req);
-      } catch {
-        return new Response('Offline and not cached yet. Open the app once with a connection.', { status: 503, headers: { 'Content-Type': 'text/plain' } });
-      }
+      return new Response('Offline and not cached yet. Open the app once with a connection.', { status: 503, headers: { 'Content-Type': 'text/plain' } });
     })());
     return;
   }

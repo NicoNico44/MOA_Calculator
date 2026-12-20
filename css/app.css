@@ -244,6 +244,144 @@
   color-scheme: light;
 }
 
+/* Mint: #D8F3DC frosted mint, #95D5B2 celadon, #52B788 mint leaf, #2D6A4F dark emerald, #081C15 evergreen */
+[data-theme="mint"] {
+  --bg: #d8f3dc;
+  --bg-2: #c8ecd0;
+  --aura-1: rgba(82, 183, 136, 0.5);
+  --aura-2: rgba(149, 213, 178, 0.75);
+  --aura-3: rgba(45, 106, 79, 0.28);
+  --panel: rgba(255, 255, 255, 0.5);
+  --panel-2: rgba(255, 255, 255, 0.72);
+  --panel-3: rgba(255, 255, 255, 0.92);
+  --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(240, 252, 244, 0.52));
+  --glass-line: rgba(8, 28, 21, 0.08);
+  --glass-hi: rgba(255, 255, 255, 0.9);
+  --solid: #f3fbf5;
+  --solid-2: #e2f5e7;
+  --sheet: #eefaf1;
+  --well: rgba(149, 213, 178, 0.32);
+  --lens: #ffffff;
+  --dial-face: rgba(255, 255, 255, 0.55);
+  --scrim: rgba(8, 28, 21, 0.3);
+  --ink: #081c15;
+  --ink-2: #1d3b2f;
+  --dim: #2d6a4f;
+  --faint: #5f8f78;
+  --line: rgba(8, 28, 21, 0.1);
+  --line-2: rgba(8, 28, 21, 0.18);
+  --elev: #2d6a4f;
+  --wind: #1a7f5f;
+  --env: #2d6a4f;
+  --angle: #2f7f5c;
+  --warn: #8a5a00;
+  --danger: #b3261e;
+  --ok: #2d6a4f;
+  --accent: var(--elev);
+  --on-accent: #f3fbf5;
+  --elev-grad: linear-gradient(135deg, #2d6a4f, #081c15);
+  --wind-grad: linear-gradient(135deg, #3d8b67, #123a2b);
+  --tick: rgba(8, 28, 21, 0.28);
+  --tick-major: rgba(8, 28, 21, 0.85);
+  --shadow: 0 18px 50px rgba(8, 28, 21, 0.16);
+  --card-shadow: 0 10px 28px rgba(8, 28, 21, 0.1);
+  --glow: 0.3;
+  --big-weight: 500;
+  color-scheme: light;
+}
+
+/* Army: #F4EDDA bone, #B5B399 sage, #4A532F forest, #180F06 espresso */
+[data-theme="army"] {
+  --bg: #16130b;
+  --bg-2: #0f0c06;
+  --aura-1: rgba(74, 83, 47, 0.5);
+  --aura-2: rgba(181, 179, 153, 0.1);
+  --aura-3: rgba(74, 83, 47, 0.32);
+  --panel: rgba(244, 237, 218, 0.05);
+  --panel-2: rgba(244, 237, 218, 0.08);
+  --panel-3: rgba(244, 237, 218, 0.12);
+  --glass: linear-gradient(180deg, rgba(244, 237, 218, 0.075), rgba(244, 237, 218, 0.03));
+  --glass-line: rgba(244, 237, 218, 0.09);
+  --glass-hi: rgba(244, 237, 218, 0.06);
+  --solid: #211c12;
+  --solid-2: #2a2418;
+  --sheet: #1d1810;
+  --well: #0f0c07;
+  --lens: #2a2418;
+  --dial-face: rgba(244, 237, 218, 0.025);
+  --scrim: rgba(0, 0, 0, 0.55);
+  --ink: #f4edda;
+  --ink-2: #ddd5bf;
+  --dim: #b5b399;
+  --faint: #7d7b63;
+  --line: rgba(244, 237, 218, 0.09);
+  --line-2: rgba(244, 237, 218, 0.16);
+  --elev: #e8dcaa;
+  --wind: #b9c08a;
+  --env: #b5b399;
+  --angle: #d9c58f;
+  --warn: #e8b04a;
+  --danger: #e0644a;
+  --ok: #b9c08a;
+  --accent: var(--elev);
+  --on-accent: #180f06;
+  --elev-grad: linear-gradient(135deg, #f4edda, #cbbf8f);
+  --wind-grad: linear-gradient(135deg, #d3d7ad, #9aa16f);
+  --tick: rgba(244, 237, 218, 0.22);
+  --tick-major: rgba(244, 237, 218, 0.75);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  --glow: 0.2;
+  --big-weight: 400;
+  color-scheme: dark;
+}
+
+/* Neon: the rainbow set, #F23F39 #FC75C6 #FCCD03 #05D16F #63D6FF #7659FF */
+[data-theme="neon"] {
+  --bg: #0b0716;
+  --bg-2: #06040e;
+  --aura-1: rgba(118, 89, 255, 0.42);
+  --aura-2: rgba(252, 117, 198, 0.28);
+  --aura-3: rgba(99, 214, 255, 0.26);
+  --panel: rgba(255, 255, 255, 0.05);
+  --panel-2: rgba(255, 255, 255, 0.08);
+  --panel-3: rgba(255, 255, 255, 0.12);
+  --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.03));
+  --glass-line: rgba(255, 255, 255, 0.1);
+  --glass-hi: rgba(255, 255, 255, 0.08);
+  --solid: #17112b;
+  --solid-2: #1f1838;
+  --sheet: #140f26;
+  --well: #08050f;
+  --lens: #1f1838;
+  --dial-face: rgba(255, 255, 255, 0.025);
+  --scrim: rgba(0, 0, 0, 0.55);
+  --ink: #ffffff;
+  --ink-2: #e4defa;
+  --dim: #b3a9d9;
+  --faint: #6f6699;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-2: rgba(255, 255, 255, 0.16);
+  --elev: #fccd03;
+  --wind: #63d6ff;
+  --env: #05d16f;
+  --angle: #fc75c6;
+  --warn: #ffb600;
+  --danger: #ff5a52;
+  --ok: #05d16f;
+  --accent: #fc75c6;
+  --on-accent: #0b0716;
+  --elev-grad: linear-gradient(135deg, #fccd03, #ff8500);
+  --wind-grad: linear-gradient(135deg, #63d6ff, #00a0fc);
+  --tick: rgba(255, 255, 255, 0.24);
+  --tick-major: rgba(255, 255, 255, 0.8);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  --glow: 0.9;
+  --big-weight: 400;
+  color-scheme: dark;
+}
+
 /* ---------- base ---------- */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -379,6 +517,8 @@ a { color: inherit; }
 .tab:active { color: var(--ink); }
 .tab.is-on { background: var(--ink); color: var(--bg); }
 [data-theme="blaze"] .tab.is-on { background: linear-gradient(135deg, #f46a12, #e04a02); color: #0a0a0a; }
+[data-theme="mint"] .tab.is-on { background: linear-gradient(135deg, #2d6a4f, #081c15); color: #d8f3dc; }
+[data-theme="neon"] .tab.is-on { background: linear-gradient(100deg, #fc75c6, #63d6ff); color: #0b0716; }
 
 /* ---------- panels ---------- */
 
@@ -392,14 +532,35 @@ a { color: inherit; }
 
 /* ---------- solve screen ---------- */
 
+/* grid areas: short phones keep the conditions strip full width; taller ones fold it in
+   under the wind clock so the distance ruler runs longer (see the media queries at the end) */
 .solve {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 116px;
+  grid-template-rows: auto auto auto minmax(180px, 1fr) auto auto;
+  grid-template-areas:
+    "head  head"
+    "read  read"
+    "strip strip"
+    "dial  dist"
+    "chips chips"
+    "wind  wind";
   gap: 8px;
   height: 100%;
   min-height: 600px;
   padding: 4px 10px 8px;
 }
+.solve.is-lefty {
+  grid-template-columns: 116px minmax(0, 1fr);
+  grid-template-areas: "head head" "read read" "strip strip" "dist dial" "chips chips" "wind wind";
+}
+.solve__head { grid-area: head; }
+.solve .readout { grid-area: read; }
+.solve .strip { grid-area: strip; }
+.dialbox { grid-area: dial; }
+.dist { grid-area: dist; }
+.chips-wrap { grid-area: chips; }
+.windbar { grid-area: wind; }
 
 .solve__head {
   flex: none;
@@ -525,6 +686,74 @@ body.is-offline .wx-btn { opacity: 0.6; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 34px rgba(0, 0, 0, 0.22);
 }
 [data-theme="blaze-light"] .solve__error { color: #ff7a5c; }
+/* Mint: a celadon → mint-leaf gradient card in evergreen ink */
+[data-theme="mint"] .readout {
+  --ink: #081c15;
+  --ink-2: #123227;
+  --dim: rgba(8, 28, 21, 0.76);
+  --faint: rgba(8, 28, 21, 0.5);
+  --line: rgba(8, 28, 21, 0.14);
+  --line-2: rgba(8, 28, 21, 0.22);
+  --panel-2: rgba(255, 255, 255, 0.25);
+  --elev: #081c15;
+  --wind: #0f3b2b;
+  --angle: #081c15;
+  --elev-grad: #081c15;
+  --wind-grad: #0f3b2b;
+  --on-accent: #d8f3dc;
+  --glow: 0;
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.6);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.55), transparent 55%),
+    linear-gradient(135deg, #b9e7cc 0%, #95d5b2 42%, #52b788 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 12px 30px rgba(45, 106, 79, 0.25);
+}
+[data-theme="mint"] .solve__error { color: #081c15; background: rgba(8, 28, 21, 0.12); }
+/* Army: a forest-green card with bone numbers */
+[data-theme="army"] .readout {
+  --ink: #f4edda;
+  --ink-2: #e4dcc4;
+  --dim: rgba(244, 237, 218, 0.74);
+  --faint: rgba(244, 237, 218, 0.46);
+  --line: rgba(244, 237, 218, 0.14);
+  --line-2: rgba(244, 237, 218, 0.22);
+  --panel-2: rgba(244, 237, 218, 0.08);
+  --elev: #f4edda;
+  --wind: #dfe2bf;
+  --angle: #f4edda;
+  --elev-grad: #f4edda;
+  --wind-grad: #d9dcb4;
+  --on-accent: #2b3119;
+  --glow: 0;
+  color: var(--ink);
+  border-color: rgba(181, 179, 153, 0.35);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(181, 179, 153, 0.22), transparent 55%),
+    linear-gradient(135deg, #5a6439 0%, #4a532f 55%, #3a4124 100%);
+  box-shadow: inset 0 1px 0 rgba(244, 237, 218, 0.12), 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+[data-theme="army"] .big--elev { color: var(--elev); }
+[data-theme="army"] .big--wind { color: var(--wind); }
+/* Neon: a dark card ringed in rainbow, the numbers in neon gradients */
+[data-theme="neon"] .readout {
+  border: 1.5px solid transparent;
+  background:
+    radial-gradient(85% 120% at 0% 0%, rgba(252, 205, 3, 0.15), transparent 62%) padding-box,
+    radial-gradient(85% 120% at 100% 0%, rgba(99, 214, 255, 0.15), transparent 62%) padding-box,
+    linear-gradient(#120c24, #120c24) padding-box,
+    linear-gradient(100deg, #f23f39, #ffb600, #05d16f, #63d6ff, #7659ff, #fc75c6) border-box;
+  box-shadow: 0 0 26px rgba(118, 89, 255, 0.32), 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+[data-theme="neon"] .big--elev,
+[data-theme="neon"] .big--wind {
+  background: linear-gradient(100deg, #fccd03, #ff8500 55%, #ff5097);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="neon"] .big--wind { background-image: linear-gradient(100deg, #63d6ff, #00a0fc 50%, #9b84ff); }
+[data-theme="neon"] .readout.is-error .big { background: none; color: var(--faint); }
 [data-theme="day"] .readout {
   background:
     radial-gradient(85% 120% at 0% 0%, rgba(255, 170, 130, 0.32), transparent 62%),
@@ -692,17 +921,7 @@ body.is-offline .wx-btn { opacity: 0.6; }
 .cell__u { margin-left: 1px; font-size: 9px; font-weight: 500; color: var(--dim); }
 .cell.is-set .cell__v { color: var(--angle); }
 
-/* stage: wind clock + distance ruler */
-
-.stage {
-  flex: 1 1 auto;
-  min-height: 200px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 116px;
-  overflow: hidden;
-}
-.solve.is-lefty .stage { grid-template-columns: 116px minmax(0, 1fr); }
-.solve.is-lefty .dist { order: -1; border-left: 0; border-right: 1px solid var(--line); }
+/* wind clock panel + distance ruler panel */
 
 .dialbox {
   position: relative;
@@ -783,8 +1002,8 @@ body.is-offline .wx-btn { opacity: 0.6; }
   display: flex;
   flex-direction: column;
   min-height: 0;
+  overflow: hidden;
   background: var(--well);
-  border-left: 1px solid var(--line);
 }
 .dist__head {
   flex: none;
@@ -834,6 +1053,8 @@ body.is-offline .wx-btn { opacity: 0.6; }
 .chip:active { background: var(--panel-3); }
 .chip.is-on { background: var(--ink); border-color: var(--ink); color: var(--bg); box-shadow: none; }
 [data-theme="blaze"] .chip.is-on { background: linear-gradient(135deg, #f46a12, #e04a02); border-color: transparent; color: #0a0a0a; }
+[data-theme="mint"] .chip.is-on { background: linear-gradient(135deg, #2d6a4f, #081c15); border-color: transparent; color: #d8f3dc; }
+[data-theme="neon"] .chip.is-on { background: linear-gradient(100deg, #fc75c6, #63d6ff); border-color: transparent; color: #0b0716; }
 .chip--add { color: var(--dim); border-style: dashed; border-color: var(--line-2); background: transparent; box-shadow: none; }
 .chip--add .ico { width: 14px; height: 14px; }
 
@@ -1071,6 +1292,23 @@ body.is-offline .wx-btn { opacity: 0.6; }
 }
 [data-theme^="blaze"] .ruler__lens-v { color: #0a0a0a; }
 [data-theme^="blaze"] .ruler__lens-u { color: rgba(10, 10, 10, 0.7); }
+[data-theme="mint"] .ruler__lens {
+  background: linear-gradient(135deg, #b9e7cc, #52b788);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 6px 18px rgba(45, 106, 79, 0.28);
+}
+[data-theme="mint"] .ruler__lens-v { color: #081c15; }
+[data-theme="mint"] .ruler__lens-u { color: rgba(8, 28, 21, 0.72); }
+[data-theme="army"] .ruler__lens { background: linear-gradient(135deg, #f4edda, #d3c9a2); border-color: transparent; }
+[data-theme="army"] .ruler__lens-v { color: #180f06; }
+[data-theme="army"] .ruler__lens-u { color: #4a532f; }
+[data-theme="neon"] .ruler__lens {
+  background: linear-gradient(100deg, #ff5097, #ffb600 30%, #05d16f 55%, #63d6ff 78%, #9b84ff);
+  border-color: transparent;
+  box-shadow: 0 0 18px rgba(252, 117, 198, 0.4);
+}
+[data-theme="neon"] .ruler__lens-v { color: #0b0716; }
+[data-theme="neon"] .ruler__lens-u { color: rgba(11, 7, 22, 0.75); }
 
 /* ---------- sheets ---------- */
 
@@ -1797,6 +2035,9 @@ body.is-offline .wx-btn { opacity: 0.6; }
 [data-theme="day"] .toast__action { color: #ff9a6b; }
 [data-theme="blaze"] .toast__action { color: #d94a00; }
 [data-theme="blaze-light"] .toast__action { color: #ff7a2e; }
+[data-theme="mint"] .toast__action { color: #95d5b2; }
+[data-theme="army"] .toast__action { color: #4a532f; }
+[data-theme="neon"] .toast__action { color: #5534f5; }
 .toast--warn { background: var(--warn); color: #1a1205; }
 .toast--warn .toast__action { color: #1a1205; text-decoration: underline; }
 [data-theme="red"] .toast { background: #2a0805; color: var(--ink); border: 1px solid var(--line-2); }
@@ -1812,6 +2053,55 @@ body.is-offline .wx-btn { opacity: 0.6; }
   .chip { height: 34px; }
   .chip-save { width: 34px; height: 34px; }
   .wind-ruler { height: 44px; margin-top: 5px; }
+}
+
+@media (min-height: 721px) {
+  .solve {
+    grid-template-rows: auto auto minmax(170px, 1fr) auto auto auto;
+    grid-template-areas: "head head" "read read" "dial dist" "strip dist" "chips chips" "wind wind";
+  }
+  .solve.is-lefty { grid-template-areas: "head head" "read read" "dist dial" "dist strip" "chips chips" "wind wind"; }
+  .solve .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .solve .strip .cell:nth-child(4) { border-left: 0; }
+  .solve .strip .cell:nth-child(n+4) { border-top: 1px solid var(--line); }
+}
+
+/* phone on its side: readout and conditions on one side, wind clock in the middle,
+   the distance ruler full height on the other */
+@media (orientation: landscape) and (max-height: 540px) {
+  .app { max-width: none; border: 0; }
+  .view > .screen:not(.solve) { max-width: 640px; margin-inline: auto; }
+  .tabbar { width: min(460px, calc(100% - 24px)); height: 42px; margin: 2px auto var(--tab-gap); }
+  .solve {
+    min-height: 0;
+    gap: 7px;
+    padding-top: 2px;
+    grid-template-columns: minmax(320px, 1.25fr) minmax(0, 1fr) 108px;
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "head  dial dist"
+      "read  dial dist"
+      "strip wind dist"
+      "chips wind dist";
+  }
+  .solve.is-lefty {
+    grid-template-columns: 108px minmax(0, 1fr) minmax(320px, 1.25fr);
+    grid-template-areas: "dist dial head" "dist dial read" "dist wind strip" "dist wind chips";
+  }
+  /* crosswind / headwind sit in the panel's lower corners, beside the clock */
+  .dialbox { padding: 8px; }
+  .dial-info { position: absolute; left: 12px; right: 12px; bottom: 9px; justify-content: space-between; padding: 0; pointer-events: none; }
+  .dial-info__item { font-size: 13px; }
+  .windbar__head .micro { white-space: nowrap; }
+  .stat__u { margin-left: 1px; font-size: 8.5px; }
+  .solve__head { padding: 0; }
+  .readout { padding: 9px 14px 8px; }
+  .big { font-size: 40px; }
+  .big.is-long { font-size: 34px; }
+  .readout__stats { margin-top: 7px; padding-top: 7px; }
+  .cell { padding: 7px 1px 6px; }
+  .chips-wrap { margin: 0; align-self: end; }
+  .windbar { align-self: end; }
 }
 
 @media (min-width: 600px) {
