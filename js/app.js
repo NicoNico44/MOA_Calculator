@@ -34,7 +34,6 @@ lightQuery.addEventListener?.('change', applyTheme);
 // ---------- offline status ----------
 
 let swState = 'checking';
-let updateRequested = false;
 function setSwState(next) {
   if (swState === next) return;
   swState = next;
@@ -133,39 +132,19 @@ function registerServiceWorker() {
     const markReady = () => setSwState('ready');
     if (reg.active) markReady(); else setSwState('installing');
     navigator.serviceWorker.ready.then(markReady);
-    let waiting = null;
-    const offerUpdate = (worker) => {
-      waiting = worker;
-      toast('An update is ready.', {
-        action: 'Reload',
-        timeout: 0,
-        onAction: () => { updateRequested = true; worker.postMessage({ type: 'SKIP_WAITING' }); },
-      });
-    };
-    if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(reg.waiting);
-    reg.addEventListener('updatefound', () => {
-      const nw = reg.installing;
-      if (!nw) return;
-      nw.addEventListener('statechange', () => {
-        if (nw.state === 'installed' && navigator.serviceWorker.controller) offerUpdate(nw);
-      });
-    });
+    // a worker left waiting by an older version goes in straight away
+    if (reg.waiting && navigator.serviceWorker.controller) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+    // check for updates whenever the app comes back to the foreground
     document.addEventListener('visibilitychange', () => {
-      // An update nobody tapped goes in while the app is out of sight, so it never interrupts a shot.
-      if (document.visibilityState === 'hidden' && waiting) {
-        updateRequested = true;
-        waiting.postMessage({ type: 'SKIP_WAITING' });
-        waiting = null;
-      }
-      // check for updates when the app comes back to the foreground
       if (document.visibilityState === 'visible') reg.update().catch(() => {});
     });
   }).catch(() => setSwState('error'));
 
-  // Reload only when the user accepted an update (not on the first install).
+  // A new version took over: reload onto it (not on the very first install).
+  const hadController = !!navigator.serviceWorker.controller;
   let reloading = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (reloading || !updateRequested) return;
+    if (reloading || !hadController) return;
     reloading = true;
     location.reload();
   });

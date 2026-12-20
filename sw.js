@@ -3,7 +3,7 @@
 // API) goes straight to the network and is never cached.
 // VERSION and ASSETS are written by tools/build-sw.py — run it after changing files.
 
-const VERSION = '1.0.0-d369c6a634';
+const VERSION = '1.0.0-0b65216352';
 const CACHE = `moa-${VERSION}`;
 const ASSETS = [
   './',
@@ -52,14 +52,24 @@ self.addEventListener('install', (event) => {
     const cache = await caches.open(CACHE);
     // bypass the HTTP cache so an update never precaches stale files
     await cache.addAll(ASSETS.map((url) => new Request(url, { cache: 'reload' })));
+    // go in at once: an iPhone Home Screen app rarely gets the chance to hand over later
+    await self.skipWaiting();
   })());
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k.startsWith('moa-') && k !== CACHE).map((k) => caches.delete(k)));
+    const old = keys.filter((k) => k.startsWith('moa-') && k !== CACHE);
+    await Promise.all(old.map((k) => caches.delete(k)));
     await self.clients.claim();
+    // An update (not a first install): reload open windows so the new version shows now;
+    // settings, rifles and the shot are kept in storage. Not awaited: those reloads are
+    // answered by this worker, which has to finish activating first.
+    if (old.length) {
+      self.clients.matchAll({ type: 'window' })
+        .then((wins) => wins.forEach((c) => c.navigate(c.url).catch(() => {})));
+    }
   })());
 });
 
