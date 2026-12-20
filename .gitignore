@@ -1,0 +1,4 @@
+.DS_Store
+# local Claude Code / preview settings
+.claude/settings.local.json
+.claude/launch.json
