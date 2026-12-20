@@ -336,66 +336,64 @@
   color-scheme: dark;
 }
 
-/* Neon: the rainbow set, #F23F39 #FC75C6 #FCCD03 #05D16F #63D6FF #7659FF */
+/* Neon: one big, smooth sweep of colour behind clear liquid-glass panels; dark is kept
+   for the lettering. #FFC43A #FF9A3C #FF5FA2 #FF32BE #3CDCFF #FFDE28 */
 [data-theme="neon"] {
-  --bg: #0b0716;
-  --bg-2: #06040e;
-  --aura-1: rgba(118, 89, 255, 0.42);
-  --aura-2: rgba(252, 117, 198, 0.28);
-  --aura-3: rgba(99, 214, 255, 0.26);
-  --panel: rgba(255, 255, 255, 0.05);
-  --panel-2: rgba(255, 255, 255, 0.08);
-  --panel-3: rgba(255, 255, 255, 0.12);
-  --glass: linear-gradient(180deg, rgba(16, 10, 34, 0.4), rgba(16, 10, 34, 0.56));
-  --glass-line: rgba(255, 255, 255, 0.14);
-  --glass-hi: rgba(255, 255, 255, 0.1);
-  --solid: #17112b;
-  --solid-2: #1f1838;
-  --sheet: #140f26;
-  --well: #08050f;
-  --lens: #1f1838;
-  --dial-face: rgba(255, 255, 255, 0.025);
-  --scrim: rgba(0, 0, 0, 0.55);
-  --ink: #ffffff;
-  --ink-2: #e4defa;
-  --dim: #b3a9d9;
-  --faint: #6f6699;
-  --line: rgba(255, 255, 255, 0.09);
-  --line-2: rgba(255, 255, 255, 0.16);
-  --elev: #fccd03;
-  --wind: #63d6ff;
-  --env: #05d16f;
-  --angle: #fc75c6;
-  --warn: #ffb600;
-  --danger: #ff5a52;
-  --ok: #05d16f;
-  --accent: #fc75c6;
-  --on-accent: #0b0716;
-  --liquid-glint: radial-gradient(90% 55% at 16% -6%, rgba(255, 255, 255, 0.5), transparent 62%);
-  --liquid-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.08) 20%, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, 0) 82%, rgba(255, 255, 255, 0.14) 100%);
-  --liquid-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.24), inset 0 14px 26px -14px rgba(255, 255, 255, 0.7), inset 0 -10px 22px -14px rgba(18, 6, 26, 0.35);
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .62 -.27'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --elev-grad: linear-gradient(135deg, #fccd03, #ff8500);
-  --wind-grad: linear-gradient(135deg, #63d6ff, #00a0fc);
-  --tick: rgba(255, 255, 255, 0.24);
-  --tick-major: rgba(255, 255, 255, 0.8);
-  --shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
-  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  --glow: 0.9;
-  --big-weight: 400;
-  color-scheme: dark;
+  --bg: #ff9a4c;
+  --bg-2: #ff7fa8;
+  --aura-1: transparent;
+  --aura-2: transparent;
+  --aura-3: transparent;
+  --panel: rgba(255, 255, 255, 0.3);
+  --panel-2: rgba(255, 255, 255, 0.45);
+  --panel-3: rgba(255, 255, 255, 0.66);
+  --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.2));
+  --glass-line: rgba(255, 255, 255, 0.62);
+  --glass-hi: rgba(255, 255, 255, 0.9);
+  --solid: #fff7fb;
+  --solid-2: #fdebf4;
+  --sheet: #fff5fa;
+  --well: rgba(255, 255, 255, 0.24);
+  --lens: #ffffff;
+  --dial-face: rgba(255, 255, 255, 0.34);
+  --scrim: rgba(60, 10, 50, 0.25);
+  --ink: #14061c;
+  --ink-2: #3a1a40;
+  --dim: rgba(20, 6, 28, 0.72);
+  --faint: rgba(20, 6, 28, 0.46);
+  --line: rgba(20, 6, 28, 0.1);
+  --line-2: rgba(20, 6, 28, 0.18);
+  --elev: #b0105f;
+  --wind: #075f9e;
+  --env: #6a1fd0;
+  --angle: #a3127a;
+  --warn: #8a4b00;
+  --danger: #b3122e;
+  --ok: #0b7a4a;
+  --accent: var(--elev);
+  --on-accent: #ffffff;
+  --elev-grad: linear-gradient(180deg, #3d1d46, #14061c 75%);
+  --wind-grad: linear-gradient(180deg, #3d1d46, #14061c 75%);
+  --tick: rgba(20, 6, 28, 0.3);
+  --tick-major: rgba(20, 6, 28, 0.82);
+  --shadow: 0 18px 50px rgba(110, 20, 80, 0.2);
+  --card-shadow: 0 10px 30px rgba(110, 20, 80, 0.14);
+  --liquid-glint: radial-gradient(90% 55% at 16% -6%, rgba(255, 255, 255, 0.55), transparent 62%);
+  --liquid-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.06) 22%, rgba(255, 255, 255, 0) 46%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.16) 100%);
+  --liquid-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.35), inset 0 14px 26px -14px rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(255, 255, 255, 0.4);
+  --glow: 0.3;
+  --big-weight: 500;
+  color-scheme: light;
 }
 
-/* Neon's backdrop: a full spread of the rainbow, the dark glass panels keep text legible over it */
+/* Neon's backdrop: large soft fields of colour sweeping into each other */
 [data-theme="neon"] body {
   background:
-    var(--grain),
-    radial-gradient(55% 30% at 0% 8%, rgba(255, 170, 0, 0.42), transparent 72%),
-    radial-gradient(50% 30% at 100% 22%, rgba(255, 64, 120, 0.42), transparent 72%),
-    radial-gradient(55% 30% at 0% 50%, rgba(233, 63, 224, 0.4), transparent 72%),
-    radial-gradient(55% 30% at 100% 68%, rgba(63, 125, 255, 0.45), transparent 72%),
-    radial-gradient(60% 30% at 20% 100%, rgba(36, 228, 200, 0.4), transparent 72%),
-    #0c0610;
+    radial-gradient(75% 45% at 100% 0%, rgba(60, 220, 255, 0.95), rgba(60, 220, 255, 0) 70%),
+    radial-gradient(85% 50% at 0% 48%, rgba(255, 50, 190, 0.85), rgba(255, 50, 190, 0) 70%),
+    radial-gradient(80% 45% at 100% 64%, rgba(255, 110, 180, 0.8), rgba(255, 110, 180, 0) 70%),
+    radial-gradient(110% 55% at 35% 108%, rgba(255, 222, 40, 1), rgba(255, 222, 40, 0) 70%),
+    linear-gradient(160deg, #ffc43a 0%, #ff9a3c 35%, #ff6fae 68%, #ffb03a 100%);
 }
 
 /* ---------- base ---------- */
@@ -534,21 +532,6 @@ a { color: inherit; }
 .tab.is-on { background: var(--ink); color: var(--bg); }
 [data-theme="blaze"] .tab.is-on { background: linear-gradient(135deg, #f46a12, #e04a02); color: #0a0a0a; }
 [data-theme="mint"] .tab.is-on { background: linear-gradient(135deg, #2d6a4f, #081c15); color: #d8f3dc; }
-[data-theme="neon"] .tab.is-on {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 55%), linear-gradient(100deg, #fc75c6, #b48cff 50%, #63d6ff);
-  color: #0b0716;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 14px rgba(180, 140, 255, 0.45);
-}
-/* liquid glass: frosted, colour-picking controls over the glowing backdrop */
-[data-theme="neon"] .tabbar,
-[data-theme="neon"] .wx-btn,
-[data-theme="neon"] .chip {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.1));
-  -webkit-backdrop-filter: blur(18px) saturate(190%);
-  backdrop-filter: blur(18px) saturate(190%);
-  border-color: rgba(255, 255, 255, 0.24);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.3);
-}
 
 /* ---------- panels ---------- */
 
@@ -768,93 +751,45 @@ body.is-offline .wx-btn { opacity: 0.6; }
 }
 [data-theme="army"] .big--elev { color: var(--elev); }
 [data-theme="army"] .big--wind { color: var(--wind); }
-/* Neon: the Solve screen as glowing colour blocks running down the spectrum, like a
-   rave poster: yellow-orange, coral, pink-magenta, violet-blue, cyan-green. Every block
-   is bright enough for near-black ink (5:1 or better), so the colour never costs legibility. */
-[data-theme="neon"] .solve .readout,
-[data-theme="neon"] .solve .dialbox,
-[data-theme="neon"] .solve .strip,
-[data-theme="neon"] .solve .dist,
-[data-theme="neon"] .solve .windbar {
-  --ink: #12061a;
-  --ink-2: #2a1236;
-  --dim: rgba(18, 6, 26, 0.74);
-  --faint: rgba(18, 6, 26, 0.5);
-  --line: rgba(18, 6, 26, 0.16);
-  --line-2: rgba(18, 6, 26, 0.26);
-  --tick: rgba(18, 6, 26, 0.36);
-  --tick-major: rgba(18, 6, 26, 0.86);
-  --panel-2: rgba(255, 255, 255, 0.22);
-  --elev: #12061a;
-  --wind: #12061a;
-  --angle: #12061a;
-  --env: #12061a;
-  --accent: #12061a;
-  --elev-grad: #12061a;
-  --wind-grad: #12061a;
-  --on-accent: #ffd23a;
-  --dial-face: rgba(255, 255, 255, 0.16);
-  --well: rgba(18, 6, 26, 0.13);
-  --glow: 0;
+/* Neon glass: panels and controls are clear, frosted and rimmed with light, so the sweep
+   behind them is the colour; selected things are solid white, lettering stays dark */
+[data-theme="neon"] .panel,
+[data-theme="neon"] .tabbar,
+[data-theme="neon"] .wx-btn,
+[data-theme="neon"] .chip {
+  background: var(--liquid-glint), var(--liquid-sheen), var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-color: var(--glass-line);
+  box-shadow: var(--liquid-rim), var(--card-shadow);
+}
+[data-theme="neon"] .tab.is-on,
+[data-theme="neon"] .chip.is-on {
+  background: linear-gradient(180deg, #ffffff, rgba(255, 255, 255, 0.84));
   color: var(--ink);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1px 0 #ffffff, 0 4px 14px rgba(110, 20, 80, 0.22);
 }
-[data-theme="neon"] .solve .readout {
-  background:
-    var(--liquid-glint), var(--liquid-sheen), var(--grain),
-    radial-gradient(70% 90% at 0% 0%, rgba(255, 244, 120, 0.7), transparent 60%),
-    radial-gradient(70% 90% at 100% 100%, rgba(255, 79, 163, 0.6), transparent 62%),
-    linear-gradient(160deg, #ffd21f 0%, #ff9f1c 50%, #ff6d2c 100%);
-  box-shadow: var(--liquid-rim), 0 0 36px rgba(255, 150, 30, 0.5);
+[data-theme="neon"] .ruler__lens {
+  background: linear-gradient(180deg, #ffffff, rgba(255, 255, 255, 0.86));
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1px 0 #ffffff, 0 6px 18px rgba(110, 20, 80, 0.25);
 }
-[data-theme="neon"] .solve .dialbox {
-  --solid: #fff3f6;
-  background:
-    var(--liquid-glint), var(--liquid-sheen), var(--grain),
-    radial-gradient(80% 60% at 0% 0%, rgba(255, 159, 28, 0.65), transparent 62%),
-    radial-gradient(80% 60% at 100% 100%, rgba(234, 63, 224, 0.6), transparent 62%),
-    linear-gradient(170deg, #ff6a3a 0%, #ff3d6e 100%);
-  box-shadow: var(--liquid-rim), 0 0 36px rgba(255, 61, 110, 0.45);
+[data-theme="neon"] .ruler__lens-u { color: var(--elev); }
+[data-theme="neon"] .dirpill { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 3px 10px rgba(20, 6, 28, 0.25); }
+[data-theme="neon"] .wind-ruler,
+[data-theme="neon"] .num__ruler {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.42));
+  box-shadow: inset 0 1px 3px rgba(20, 6, 28, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.7);
 }
-[data-theme="neon"] .solve .strip {
-  background:
-    var(--liquid-glint), var(--liquid-sheen), var(--grain),
-    radial-gradient(70% 110% at 0% 0%, rgba(255, 106, 58, 0.5), transparent 62%),
-    radial-gradient(70% 110% at 100% 100%, rgba(150, 80, 255, 0.6), transparent 62%),
-    linear-gradient(170deg, #ff4fa3 0%, #ea3fe0 100%);
-  box-shadow: var(--liquid-rim), 0 0 32px rgba(234, 63, 224, 0.45);
-}
-[data-theme="neon"] .solve .dist {
-  background:
-    var(--liquid-glint), var(--liquid-sheen), var(--grain),
-    radial-gradient(120% 30% at 0% 52%, rgba(234, 63, 224, 0.55), transparent 70%),
-    radial-gradient(120% 30% at 100% 92%, rgba(36, 228, 255, 0.6), transparent 70%),
-    linear-gradient(180deg, #ffb21f 0%, #ff4378 30%, #c94dff 64%, #3f7dff 100%);
-  box-shadow: var(--liquid-rim), 0 0 36px rgba(201, 77, 255, 0.45);
-}
-[data-theme="neon"] .solve .windbar {
-  background:
-    var(--liquid-glint), var(--liquid-sheen), var(--grain),
-    radial-gradient(60% 140% at 0% 0%, rgba(63, 125, 255, 0.55), transparent 62%),
-    radial-gradient(60% 140% at 100% 100%, rgba(210, 255, 90, 0.55), transparent 62%),
-    linear-gradient(100deg, #24e4ff 0%, #2fe0a6 50%, #1fd07f 100%);
-  box-shadow: var(--liquid-rim), 0 0 36px rgba(36, 228, 200, 0.45);
-}
-/* the readout's direction pills and the wind-speed track read as dark and clear glass */
-[data-theme="neon"] .solve .readout { --elev-grad: linear-gradient(180deg, #43265a, #12061a 70%); --wind-grad: linear-gradient(180deg, #43265a, #12061a 70%); }
-[data-theme="neon"] .solve .dirpill { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 10px rgba(18, 6, 26, 0.3); }
-[data-theme="neon"] .solve .wind-ruler {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.3));
-  box-shadow: inset 0 1px 3px rgba(18, 6, 26, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.55);
-}
-/* rulers fade by mask, so the block's own gradient shows through at the ends */
-[data-theme="neon"] .solve .ruler::before,
-[data-theme="neon"] .solve .ruler::after { display: none; }
-[data-theme="neon"] .solve .ruler--v .ruler__scroll {
+/* rulers fade by mask, so the glass behind shows through at the ends */
+[data-theme="neon"] .ruler::before,
+[data-theme="neon"] .ruler::after { display: none; }
+[data-theme="neon"] .ruler--v .ruler__scroll {
   -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
   mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
 }
-[data-theme="neon"] .solve .ruler--h .ruler__scroll {
+[data-theme="neon"] .ruler--h .ruler__scroll {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
 }
@@ -1158,12 +1093,6 @@ body.is-offline .wx-btn { opacity: 0.6; }
 .chip.is-on { background: var(--ink); border-color: var(--ink); color: var(--bg); box-shadow: none; }
 [data-theme="blaze"] .chip.is-on { background: linear-gradient(135deg, #f46a12, #e04a02); border-color: transparent; color: #0a0a0a; }
 [data-theme="mint"] .chip.is-on { background: linear-gradient(135deg, #2d6a4f, #081c15); border-color: transparent; color: #d8f3dc; }
-[data-theme="neon"] .chip.is-on {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 55%), linear-gradient(100deg, #fc75c6, #b48cff 50%, #63d6ff);
-  border-color: rgba(255, 255, 255, 0.4);
-  color: #0b0716;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 14px rgba(180, 140, 255, 0.45);
-}
 .chip--add { color: var(--dim); border-style: dashed; border-color: var(--line-2); background: transparent; box-shadow: none; }
 .chip--add .ico { width: 14px; height: 14px; }
 
@@ -1417,13 +1346,6 @@ body.is-offline .wx-btn { opacity: 0.6; }
 [data-theme="army"] .ruler__lens { background: linear-gradient(135deg, #f4edda, #d3c9a2); border-color: transparent; }
 [data-theme="army"] .ruler__lens-v { color: #180f06; }
 [data-theme="army"] .ruler__lens-u { color: #4a532f; }
-[data-theme="neon"] .ruler__lens {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #3a2148, #12061a 70%);
-  border-color: rgba(255, 255, 255, 0.3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 18px rgba(18, 6, 26, 0.45);
-}
-[data-theme="neon"] .ruler__lens-v { color: #ffffff; }
-[data-theme="neon"] .ruler__lens-u { color: #ffd23a; }
 
 /* ---------- sheets ---------- */
 
@@ -2152,7 +2074,7 @@ body.is-offline .wx-btn { opacity: 0.6; }
 [data-theme="blaze-light"] .toast__action { color: #ff7a2e; }
 [data-theme="mint"] .toast__action { color: #95d5b2; }
 [data-theme="army"] .toast__action { color: #4a532f; }
-[data-theme="neon"] .toast__action { color: #5534f5; }
+[data-theme="neon"] .toast__action { color: #ff9ad0; }
 .toast--warn { background: var(--warn); color: #1a1205; }
 .toast--warn .toast__action { color: #1a1205; text-decoration: underline; }
 [data-theme="red"] .toast { background: #2a0805; color: var(--ink); border: 1px solid var(--line-2); }

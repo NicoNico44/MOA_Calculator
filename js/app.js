@@ -11,7 +11,7 @@ import { setHapticsEnabled } from './ui/haptics.js';
 
 setHapticsEnabled(store.get().settings.haptics !== false);
 
-const THEME_COLORS = { night: '#0b0d12', day: '#ecebe6', red: '#000000', blaze: '#050505', 'blaze-light': '#f2f2f2', mint: '#d8f3dc', army: '#16130b', neon: '#0b0716' };
+const THEME_COLORS = { night: '#0b0d12', day: '#ecebe6', red: '#000000', blaze: '#050505', 'blaze-light': '#f2f2f2', mint: '#d8f3dc', army: '#16130b', neon: '#ffb83c' };
 
 const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 

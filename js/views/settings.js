@@ -16,7 +16,7 @@ const THEMES = [
   { value: 'blaze-light', label: 'Blaze Light', bg: '#f2f2f2', ink: '#0a0a0a', a: '#e85002', b: '#9e3300' },
   { value: 'mint', label: 'Mint', bg: 'linear-gradient(135deg, #d8f3dc, #95d5b2)', ink: '#081c15', a: '#2d6a4f', b: '#52b788' },
   { value: 'army', label: 'Army', bg: 'linear-gradient(135deg, #16130b, #2b3119)', ink: '#f4edda', a: '#e8dcaa', b: '#b5b399' },
-  { value: 'neon', label: 'Neon', bg: '#0b0716', ink: '#ffffff', a: 'linear-gradient(90deg, #fccd03, #ff5097)', b: '#63d6ff' },
+  { value: 'neon', label: 'Neon', bg: 'linear-gradient(135deg, #ffc43a, #ff5fa2 55%, #3cdcff)', ink: '#14061c', a: 'rgba(255, 255, 255, 0.85)', b: '#14061c' },
 ];
 
 function themePicker(value, onChange) {

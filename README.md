@@ -31,7 +31,7 @@ Offline storage needs HTTPS (or `localhost`): opening the files over plain `http
 - **Moving target**: tap **Lead**.
 - **Card**: a printable range card for the current conditions, with transonic and subsonic rows marked.
 - **Rifles**: profiles, ammunition library (Hornady, Federal, Berger, Sako, Lapua) or a custom bullet, scope units and click value, zero conditions, offsets, and **truing**.
-- **Themes**: Night, Day (for sunlight), Red (keeps your night vision), Blaze (black, with the solution on a solid blaze-orange card) and Blaze Light (light, with the solution on a black card in orange). Mint (gradient greens, for daylight), Army (olive and bone) and Neon (rainbow gradients on black). Auto follows the phone's light/dark setting.
+- **Themes**: Night, Day (for sunlight), Red (keeps your night vision), Blaze (black, with the solution on a solid blaze-orange card) and Blaze Light (light, with the solution on a black card in orange). Mint (gradient greens, for daylight), Army (olive and bone) and Neon (a bright sweep of colour under clear glass). Auto follows the phone's light/dark setting.
 - **Landscape**: turn the phone sideways and the Solve screen spreads into three columns: readout and conditions, wind clock, and a full-height distance ruler.
 - **Quick distances**: the round button after the distance chips saves the current distance (**+**) or removes it when it's already saved (**−**). Settings → Distances lists them all.
 
