@@ -10,7 +10,7 @@
   --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   --r: 24px;
-  --tab-h: 52px;
+  --tab-h: 36px;
   --tab-gap: max(8px, env(safe-area-inset-bottom, 0px));
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
@@ -346,9 +346,9 @@
   --panel: rgba(255, 255, 255, 0.05);
   --panel-2: rgba(255, 255, 255, 0.08);
   --panel-3: rgba(255, 255, 255, 0.12);
-  --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.03));
-  --glass-line: rgba(255, 255, 255, 0.1);
-  --glass-hi: rgba(255, 255, 255, 0.08);
+  --glass: linear-gradient(180deg, rgba(16, 10, 34, 0.4), rgba(16, 10, 34, 0.56));
+  --glass-line: rgba(255, 255, 255, 0.14);
+  --glass-hi: rgba(255, 255, 255, 0.1);
   --solid: #17112b;
   --solid-2: #1f1838;
   --sheet: #140f26;
@@ -380,6 +380,19 @@
   --glow: 0.9;
   --big-weight: 400;
   color-scheme: dark;
+}
+
+/* Neon's backdrop: a full spread of the rainbow, the dark glass panels keep text legible over it */
+[data-theme="neon"] body {
+  background:
+    radial-gradient(58% 34% at 0% 0%, rgba(255, 80, 151, 0.75), transparent 72%),
+    radial-gradient(50% 30% at 100% 6%, rgba(0, 160, 252, 0.7), transparent 72%),
+    radial-gradient(55% 32% at 100% 52%, rgba(118, 89, 255, 0.8), transparent 72%),
+    radial-gradient(52% 30% at 0% 46%, rgba(5, 209, 111, 0.5), transparent 72%),
+    radial-gradient(60% 30% at 8% 96%, rgba(255, 133, 0, 0.6), transparent 72%),
+    radial-gradient(55% 28% at 96% 100%, rgba(242, 63, 57, 0.6), transparent 72%),
+    radial-gradient(40% 22% at 50% 70%, rgba(252, 205, 3, 0.28), transparent 72%),
+    #0b0716;
 }
 
 /* ---------- base ---------- */
@@ -492,9 +505,9 @@ a { color: inherit; }
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 2px;
-  height: 48px;
-  margin: 4px 12px var(--tab-gap);
-  padding: 4px;
+  height: 32px;
+  margin: 3px 12px var(--tab-gap);
+  padding: 3px;
   border-radius: 999px;
   border: 1px solid var(--glass-line);
   background: var(--glass);
@@ -509,8 +522,8 @@ a { color: inherit; }
   border-radius: 999px;
   color: var(--dim);
   text-decoration: none;
-  font: 600 13.5px/1 var(--display);
-  letter-spacing: 0.01em;
+  font: 600 12px/1 var(--display);
+  letter-spacing: 0.02em;
   transition: background 0.2s ease, color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -536,14 +549,14 @@ a { color: inherit; }
    under the wind clock so the distance ruler runs longer (see the media queries at the end) */
 .solve {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 116px;
+  grid-template-columns: minmax(0, 1fr) 128px;
   grid-template-rows: auto auto auto minmax(180px, 1fr) auto auto;
   grid-template-areas:
     "head  head"
     "read  read"
     "strip strip"
     "dial  dist"
-    "chips chips"
+    "chips dist"
     "wind  wind";
   gap: 8px;
   height: 100%;
@@ -551,9 +564,12 @@ a { color: inherit; }
   padding: 4px 10px 8px;
 }
 .solve.is-lefty {
-  grid-template-columns: 116px minmax(0, 1fr);
-  grid-template-areas: "head head" "read read" "strip strip" "dist dial" "chips chips" "wind wind";
+  grid-template-columns: 128px minmax(0, 1fr);
+  grid-template-areas: "head head" "read read" "strip strip" "dist dial" "dist chips" "wind wind";
 }
+/* the chips bleed to the screen edge on the side away from the ruler */
+.solve .chips-wrap { margin: 0 0 0 -10px; }
+.solve.is-lefty .chips-wrap { margin: 0 -10px 0 0; }
 .solve__head { grid-area: head; }
 .solve .readout { grid-area: read; }
 .solve .strip { grid-area: strip; }
@@ -1137,7 +1153,7 @@ body.is-offline .wx-btn { opacity: 0.6; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 15px 0;
+  padding: 8px 15px 0;
 }
 .windbar__head .micro { display: inline-flex; align-items: center; gap: 7px; }
 .windbar__read {
@@ -1150,12 +1166,18 @@ body.is-offline .wx-btn { opacity: 0.6; }
 .windbar__u { font: 500 10px var(--mono); letter-spacing: 0.12em; color: var(--dim); }
 .windbar__x { margin-left: 8px; font: 600 11px var(--mono); letter-spacing: 0.08em; color: var(--wind); }
 .wind-ruler {
-  height: 48px;
-  margin: 6px 8px 8px;
-  border-radius: 16px;
+  height: 28px;
+  margin: 5px 8px 7px;
+  border-radius: 12px;
   background: var(--well);
   --accent: var(--wind);
 }
+.wind-ruler.ruler--h .t::before { bottom: 3px; height: 5px; }
+.wind-ruler.ruler--h .t--mid::before { height: 7px; }
+.wind-ruler.ruler--h .t--major::before { height: 9px; }
+.wind-ruler.ruler--h .t[data-v]::after { bottom: auto; top: 3px; font-size: 9.5px; }
+.wind-ruler.ruler--h .ruler__needle { bottom: 3px; height: 13px; }
+.wind-ruler.ruler--h .ruler__needle::after { top: -4px; }
 
 /* ---------- ruler ---------- */
 
@@ -2052,15 +2074,15 @@ body.is-offline .wx-btn { opacity: 0.6; }
   .cell { padding: 8px 1px 7px; }
   .chip { height: 34px; }
   .chip-save { width: 34px; height: 34px; }
-  .wind-ruler { height: 44px; margin-top: 5px; }
+  .wind-ruler { margin-top: 4px; }
 }
 
 @media (min-height: 721px) {
   .solve {
     grid-template-rows: auto auto minmax(170px, 1fr) auto auto auto;
-    grid-template-areas: "head head" "read read" "dial dist" "strip dist" "chips chips" "wind wind";
+    grid-template-areas: "head head" "read read" "dial dist" "strip dist" "chips dist" "wind wind";
   }
-  .solve.is-lefty { grid-template-areas: "head head" "read read" "dist dial" "dist strip" "chips chips" "wind wind"; }
+  .solve.is-lefty { grid-template-areas: "head head" "read read" "dist dial" "dist strip" "dist chips" "wind wind"; }
   .solve .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .solve .strip .cell:nth-child(4) { border-left: 0; }
   .solve .strip .cell:nth-child(n+4) { border-top: 1px solid var(--line); }
@@ -2071,7 +2093,7 @@ body.is-offline .wx-btn { opacity: 0.6; }
 @media (orientation: landscape) and (max-height: 540px) {
   .app { max-width: none; border: 0; }
   .view > .screen:not(.solve) { max-width: 640px; margin-inline: auto; }
-  .tabbar { width: min(460px, calc(100% - 24px)); height: 42px; margin: 2px auto var(--tab-gap); }
+  .tabbar { width: min(460px, calc(100% - 24px)); height: 30px; margin: 2px auto var(--tab-gap); }
   .solve {
     min-height: 0;
     gap: 7px;
@@ -2100,7 +2122,7 @@ body.is-offline .wx-btn { opacity: 0.6; }
   .big.is-long { font-size: 34px; }
   .readout__stats { margin-top: 7px; padding-top: 7px; }
   .cell { padding: 7px 1px 6px; }
-  .chips-wrap { margin: 0; align-self: end; }
+  .solve .chips-wrap, .solve.is-lefty .chips-wrap { margin: 0; align-self: end; }
   .windbar { align-self: end; }
 }
 
