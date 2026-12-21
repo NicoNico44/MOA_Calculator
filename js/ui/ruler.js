@@ -1,6 +1,8 @@
-// Scroll ruler: a native scroll container with one snap point per step, so
-// momentum and snapping come from the browser. The value is read from the
-// scroll offset; tapping a tick jumps to it.
+// Scroll ruler: a native scroll container, so momentum comes from the browser.
+// The ticks are painted as repeating backgrounds on one element and only the
+// labels are elements, so a 3,700-step ruler costs about as much as a 30-step
+// one. The value is read from the scroll offset; when scrolling stops the ruler
+// settles onto the nearest step. Tapping a tick jumps to it.
 // On iPhone with haptics on, a hidden switch covers the ruler so each step can
 // tick (see haptics.js). That blocks native scrolling, so the ruler then
 // follows the finger itself and coasts to the nearest step after a flick.
@@ -11,7 +13,6 @@ import { dragHaptic, dragHapticsActive, onHapticsChange, pulse } from './haptics
 const PROJECT_MS = 300; // flick coast distance = release speed (px/ms) × this; a bit shorter than native so more of the travel is felt under the finger
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isMultiple = (v, step) => step > 0 && Math.abs(v / step - Math.round(v / step)) < 1e-6;
 
 export class Ruler {
   /**
@@ -67,7 +68,10 @@ export class Ruler {
 
     this.scroller.addEventListener('scroll', () => this.onScroll(), { passive: true });
     const userStart = () => { this.animating = false; };
-    this.scroller.addEventListener('touchstart', userStart, { passive: true });
+    this.scroller.addEventListener('touchstart', () => { userStart(); this.touching = true; }, { passive: true });
+    const userEnd = () => { this.touching = false; this.armSettle(); };
+    this.scroller.addEventListener('touchend', userEnd, { passive: true });
+    this.scroller.addEventListener('touchcancel', userEnd, { passive: true });
     this.scroller.addEventListener('wheel', userStart, { passive: true });
     this.scroller.addEventListener('pointerdown', (e) => this.onPointerDown(e));
     this.scroller.addEventListener('click', (e) => this.onClick(e));
@@ -111,17 +115,34 @@ export class Ruler {
   }
 
   build() {
-    const { min, max, step, labelStep, majorStep, midStep, label } = this.o;
+    const { min, max, step, labelStep, majorStep, midStep, label, spacing: sp } = this.o;
     this.count = Math.round((max - min) / step) + 1;
+    // index of the first step on a multiple of `every`, and steps between multiples
+    const first = (every) => Math.round((Math.ceil(min / every - 1e-9) * every - min) / step);
+    const per = (every) => Math.max(1, Math.round(every / step));
+    const at = (i) => `${i * sp + sp / 2}px`; // centre of step i
+
+    if (!this.ticks) this.ticks = h('div', { class: 'ruler__ticks', 'aria-hidden': 'true' });
+    const st = this.ticks.style;
+    const mid = midStep || step;
+    st.setProperty('--maj-per', `${per(majorStep) * sp}px`);
+    st.setProperty('--maj-o', `calc(${at(first(majorStep))} - 0.75px)`);
+    st.setProperty('--mid-per', `${per(mid) * sp}px`);
+    st.setProperty('--mid-o', `calc(${at(first(mid))} - 0.5px)`);
+    st.setProperty('--min-o', `calc(${at(0)} - 0.5px)`);
+    st[this.vertical ? 'height' : 'width'] = `${this.count * sp}px`;
+    if (!midStep) this.ticks.classList.add('ruler__ticks--nomid');
+
     const frag = document.createDocumentFragment();
-    for (let i = 0; i < this.count; i++) {
-      const v = Number((min + i * step).toFixed(this.dec));
-      const t = document.createElement('i');
-      t.className = isMultiple(v, majorStep) ? 't t--major' : (midStep && isMultiple(v, midStep) ? 't t--mid' : 't');
-      if (isMultiple(v, labelStep)) t.dataset.v = label(v);
+    for (let i = first(labelStep); i < this.count; i += per(labelStep)) {
+      const t = document.createElement('span');
+      t.className = 'ruler__lbl';
+      t.textContent = label(this.valueAt(i));
+      t.style[this.vertical ? 'top' : 'left'] = at(i);
       frag.appendChild(t);
     }
-    this.track.replaceChildren(frag);
+    this.ticks.replaceChildren(frag);
+    this.track.replaceChildren(this.ticks);
     this.el.setAttribute('aria-valuemin', String(min));
     this.el.setAttribute('aria-valuemax', String(max));
     this.updateAria();
@@ -141,14 +162,9 @@ export class Ruler {
     const size = this.vertical ? this.scroller.clientHeight : this.scroller.clientWidth;
     if (!size) return;
     const pad = Math.max(0, size / 2 - this.o.spacing / 2);
-    const padStr = `${pad}px`;
-    if (this.vertical) {
-      this.track.style.paddingTop = padStr;
-      this.track.style.paddingBottom = padStr;
-    } else {
-      this.track.style.paddingLeft = padStr;
-      this.track.style.paddingRight = padStr;
-    }
+    // the track is the ticks plus half a ruler of blank either side, so the ends can reach the needle
+    this.track.style[this.vertical ? 'height' : 'width'] = `${this.count * this.o.spacing + 2 * pad}px`;
+    this.ticks.style[this.vertical ? 'top' : 'left'] = `${pad}px`;
     this.setPos(this.indexOf(this.value) * this.o.spacing);
   }
 
@@ -161,9 +177,16 @@ export class Ruler {
   }
 
   updateAria() {
+    if (this.lensValue) setText(this.lensValue, (this.o.lensFormat || this.o.format)(this.value));
+    // the spoken value is written once scrolling settles, not on every step
+    if (this.scrolling) { this.ariaStale = true; return; }
+    this.writeAria();
+  }
+
+  writeAria() {
+    this.ariaStale = false;
     this.el.setAttribute('aria-valuenow', String(this.value));
     this.el.setAttribute('aria-valuetext', this.o.format(this.value));
-    if (this.lensValue) setText(this.lensValue, (this.o.lensFormat || this.o.format)(this.value));
   }
 
   /** Move to a value without reporting it back through onChange. */
@@ -191,6 +214,7 @@ export class Ruler {
   }
 
   onScroll() {
+    this.scrolling = true;
     if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; this.read(); });
     this.armSettle();
   }
@@ -208,6 +232,14 @@ export class Ruler {
   }
 
   settle() {
+    if (this.touching || this.coast) return; // finger still down, or still gliding
+    // land exactly on the nearest step; that nudge scrolls, and its own settle finishes up
+    const sp = this.o.spacing;
+    const p = this.pos();
+    const target = clamp(Math.round(p / sp) * sp, 0, this.maxPos());
+    if (Math.abs(p - target) > 0.5) { this.setPos(target); return; }
+    this.scrolling = false;
+    if (this.ariaStale) this.writeAria();
     const wasAnimating = this.animating;
     this.animating = false;
     this.read();

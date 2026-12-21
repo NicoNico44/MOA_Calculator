@@ -1,6 +1,6 @@
 {
-  "name": "MOA — Long-Range Ballistic Solver",
-  "short_name": "MOA",
+  "name": "B-Calc — Long-Range Ballistic Solver",
+  "short_name": "B-Calc",
   "description": "Offline ballistic solver: MOA elevation and windage from your rifle, ammunition, wind and atmosphere.",
   "id": "./",
   "start_url": "./#solve",

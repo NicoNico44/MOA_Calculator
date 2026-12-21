@@ -5,10 +5,11 @@ import { openSheet, segmented, toast } from '../ui/sheet.js';
 import { editNumber } from '../ui/numberSheet.js';
 import { store, activeRifle, newRifle, uid, defaultCustomBullet } from '../store.js';
 import {
-  ammoFor, ammoLabel, ammoDetail, dragLabel, stabilityFor, stabilityVerdict, stationPressure,
+  ammoFor, ammoLabel, ammoSummary, ammoSpecs, stabilityFor, stabilityVerdict, stationPressure,
   toScope, fromScope, scopeUnitLabel, solveState, trueRifle,
 } from '../calc.js';
-import { AMMO_LIBRARY, caliberGroups } from '../data/ammo.js';
+import { AMMO_LIBRARY, libraryGroups, findAmmo } from '../data/ammo.js';
+import { GLOSSARY } from '../glossary.js';
 import { estimateLengthIn } from '../engine/stability.js';
 
 // ---------- list screen ----------
@@ -108,8 +109,9 @@ export function openRifleEditor(id) {
       h('div', { class: 'group' },
         h('button', { class: 'row row--btn row--tall', type: 'button', onclick: () => openAmmoPicker(draft.ammoId, pickAmmo) },
           h('span', { class: 'row__label' }, custom ? 'Custom bullet' : `${a.maker} · ${a.caliber}`, h('span', { class: 'row__title' }, a.name),
-            h('span', { class: 'row__note' }, custom ? `${c.dragModel} BC ${fixed(Number(c.bc), 3)}` : ammoDetail(a))),
+            h('span', { class: 'row__note' }, ammoSummary(a))),
           icon('right', 'row__chev')),
+        ammoDetails(a),
         custom ? customRows(c) : null,
         numRow('Bullet length', Number(draft.bulletLengthIn) > 0 ? fixed(Number(draft.bulletLengthIn), 3) : (a.bullet.lengthIn ? fixed(a.bullet.lengthIn, 3) : `≈${fixed(estimateLengthIn(a.bullet.weightGr, a.bullet.diameterIn) || 0, 2)}`), 'in', {
           value: Number(draft.bulletLengthIn) || a.bullet.lengthIn || estimateLengthIn(a.bullet.weightGr, a.bullet.diameterIn) || 1,
@@ -352,10 +354,11 @@ export function openRifleEditor(id) {
       const prev = ammoFor(d);
       d.ammoId = ammo.id;
       if (ammo.mvFps && (!prev.mvFps || Math.abs(d.mvFps - prev.mvFps) < 1 || prev.id !== ammo.id)) d.mvFps = ammo.mvFps;
-      if (/^(New rifle|6\.5 Creedmoor)$/.test(d.name) && ammo.caliber) d.name = ammo.caliber;
+      if (/^(New rifle|6\.5 Creedmoor)$/.test(d.name) && ammo.caliber && ammo.section !== 'bore') d.name = ammo.caliber;
       d.bulletLengthIn = null;
     });
     if (ammo !== 'custom' && ammo.mvFps) toast(`Velocity set to box ${ammo.mvFps} fps — enter your chronograph reading.`, { timeout: 4500 });
+    else if (ammo !== 'custom') toast(`Bullets have no box velocity: keeping ${Math.round(draft.mvFps)} fps. Enter your load’s chronograph reading.`, { timeout: 4500 });
   }
 
   function remove() {
@@ -400,56 +403,123 @@ function row(label, value, unit, onClick, note) {
     icon('right', 'row__chev'));
 }
 
+// ---------- ammunition details ----------
+
+/** Labelled details for an entry, each with a one-line definition. */
+export function specList(ammo) {
+  return h('dl', { class: 'spec' }, ...ammoSpecs(ammo).flatMap(([label, value, key]) => [
+    h('dt', null, label),
+    h('dd', null, h('span', { class: 'spec__v' }, value), GLOSSARY[key] ? h('span', { class: 'spec__def' }, GLOSSARY[key].what) : null),
+  ]));
+}
+
+/** "Bullet details" panel under the ammunition row in the rifle editor. */
+function ammoDetails(ammo) {
+  const body = h('div', { class: 'learn__body' });
+  const d = h('details', { class: 'learn ammo-details' },
+    h('summary', { class: 'learn__sum' }, h('span', { class: 'learn__i', 'aria-hidden': 'true' }, 'i'), 'Bullet details and what they mean'),
+    body);
+  d.addEventListener('toggle', () => { if (d.open && !body.firstChild) body.appendChild(specList(ammo)); });
+  return d;
+}
+
 // ---------- ammunition picker ----------
 
+// shorthand people search for
+const ALIASES = [
+  [/tipped matchking/i, 'tmk'], [/matchking/i, 'smk'], [/eld match/i, 'eldm'], [/accubond long range/i, 'ablr'],
+  [/hybrid target/i, 'hybrid'], [/elite hunter/i, 'eol hunting'], [/terminal ascent/i, 'ta'],
+];
+const SEARCH_LIMIT = 150;
+
 export function openAmmoPicker(currentId, onPick) {
-  const search = h('input', { class: 'input input--search', type: 'search', placeholder: 'Search caliber, bullet, maker', autocomplete: 'off', 'aria-label': 'Search ammunition' });
+  const search = h('input', { class: 'input input--search', type: 'search', placeholder: 'Search caliber, bullet, maker, weight', autocomplete: 'off', 'aria-label': 'Search ammunition' });
   const list = h('div', { class: 'ammo' });
-  const groups = caliberGroups();
+  const groups = libraryGroups();
+  const keyOf = (a) => `${a.section}|${a.caliber}`;
+  const current = currentId && currentId !== 'custom' ? findAmmo(currentId) : null;
+  const open = new Set(current ? [keyOf(current)] : []);
+  const hayOf = new Map();
+  const hay = (a) => {
+    if (!hayOf.has(a.id)) {
+      const extra = ALIASES.filter(([re]) => re.test(a.name)).map(([, t]) => t).join(' ');
+      const text = `${a.caliber} ${a.maker} ${a.name} ${a.bullet.weightGr}gr ${extra} ${a.kind}`.toLowerCase();
+      hayOf.set(a.id, [text, text.replace(/[^a-z0-9]/g, '')]);
+    }
+    return hayOf.get(a.id);
+  };
+
+  function item(a) {
+    const on = a.id === currentId;
+    const moreBtn = h('button', { class: 'ammo__more', type: 'button', 'aria-expanded': 'false', 'aria-label': `Details: ${a.maker} ${a.name}` }, icon('right'));
+    const row = h('div', { class: `ammo__row ${on ? 'is-on' : ''}` },
+      h('button', { class: 'ammo__item', type: 'button', onclick: () => { onPick(a); sheet.close(); } },
+        h('span', { class: 'ammo__name' }, `${a.maker} ${a.name}`),
+        h('span', { class: 'ammo__meta' }, ammoSummary(a)),
+        on ? icon('check', 'ammo__check') : null),
+      moreBtn);
+    // details open in place, so the list does not jump
+    moreBtn.addEventListener('click', () => {
+      const panel = row.querySelector('.ammo__spec');
+      if (panel) { panel.remove(); moreBtn.setAttribute('aria-expanded', 'false'); row.classList.remove('is-open'); return; }
+      row.appendChild(h('div', { class: 'ammo__spec' }, specList(a)));
+      moreBtn.setAttribute('aria-expanded', 'true');
+      row.classList.add('is-open');
+    });
+    return row;
+  }
 
   function render() {
-    const q = search.value.trim().toLowerCase();
-    const terms = q.split(/\s+/).filter(Boolean);
-    const squash = (t) => t.replace(/[^a-z0-9]/g, '');
+    const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const match = (a) => {
-      if (!terms.length) return true;
-      const hay = `${a.caliber} ${a.maker} ${a.name} ${a.id}`.toLowerCase();
-      const flat = squash(hay);
-      return terms.every((t) => hay.includes(t) || (squash(t) && flat.includes(squash(t))));
+      const [text, flat] = hay(a);
+      return terms.every((t) => text.includes(t) || (t.replace(/[^a-z0-9]/g, '') && flat.includes(t.replace(/[^a-z0-9]/g, ''))));
     };
     const out = [
       h('button', { class: `ammo__item ammo__item--custom ${currentId === 'custom' ? 'is-on' : ''}`, type: 'button', onclick: () => { onPick('custom'); sheet.close(); } },
         h('span', { class: 'ammo__name' }, 'Custom bullet'),
         h('span', { class: 'ammo__meta' }, 'Enter weight, diameter and a G1/G7 BC')),
     ];
-    for (const [cal, items] of groups) {
-      const shown = items.filter(match);
-      if (!shown.length) continue;
-      out.push(h('div', { class: 'ammo__group' }, cal));
-      for (const a of shown) {
-        out.push(h('button', {
-          class: `ammo__item ${a.id === currentId ? 'is-on' : ''}`,
-          type: 'button',
-          onclick: () => { onPick(a); sheet.close(); },
-        },
-        h('span', { class: 'ammo__name' }, `${a.maker} ${a.name}`),
-        h('span', { class: 'ammo__meta' },
-          h('span', null, dragLabel(a)),
-          a.mvFps ? h('span', null, `${a.mvFps} fps${a.kind === 'bullet' ? ' typ.' : ''}`) : null,
-          h('span', null, a.kind === 'bullet' ? 'Bullet' : 'Factory')),
-        a.id === currentId ? icon('check', 'ammo__check') : null));
+    let section = null;
+    let shown = 0;
+    let more = false;
+    for (const g of groups) {
+      const items = terms.length ? g.items.filter(match) : g.items;
+      if (!items.length) continue;
+      if (g.section !== section) {
+        section = g.section;
+        out.push(h('div', { class: 'ammo__section' }, section === 'bore' ? 'Bullets for handloading · by diameter' : 'Factory loads & popular bullets · by cartridge'));
+      }
+      const key = `${g.section}|${g.label}`;
+      const isOpen = terms.length > 0 || open.has(key);
+      out.push(h('button', {
+        class: `ammo__group ${isOpen ? 'is-open' : ''}`, type: 'button', 'aria-expanded': String(isOpen),
+        onclick: () => { if (open.has(key)) open.delete(key); else open.add(key); render(); },
+      }, h('span', { class: 'ammo__glabel' }, g.label), h('span', { class: 'ammo__count' }, String(items.length)), icon('right', 'ammo__chev')));
+      if (!isOpen) continue;
+      for (const a of items) {
+        if (terms.length && shown >= SEARCH_LIMIT) { more = true; break; }
+        out.push(item(a));
+        shown++;
       }
     }
+    if (more) out.push(h('p', { class: 'note' }, `Showing the first ${SEARCH_LIMIT} matches. Add a maker, weight or caliber to narrow it.`));
     if (out.length === 1 && terms.length) out.push(h('p', { class: 'note' }, 'No match. Use a custom bullet with the maker’s BC.'));
     list.replaceChildren(...out);
   }
 
   search.addEventListener('input', render);
   render();
-  const sheet = openSheet({ title: 'Ammunition', body: h('div', null, h('div', { class: 'ammo__search' }, search), list), full: true });
-  if (currentId && currentId !== 'custom') {
+  const sheet = openSheet({
+    title: 'Ammunition',
+    body: h('div', null, h('div', { class: 'ammo__search' }, search),
+      h('p', { class: 'note ammo__lead' }, `${AMMO_LIBRARY.length} loads and bullets. Tap a group to open it, › for details.`),
+      list),
+    full: true,
+  });
+  if (current) {
     requestAnimationFrame(() => {
-      const on = list.querySelector('.is-on');
+      const on = list.querySelector('.ammo__row.is-on');
       if (on) on.scrollIntoView({ block: 'center' });
     });
   }

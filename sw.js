@@ -3,7 +3,7 @@
 // API) goes straight to the network and is never cached.
 // VERSION and ASSETS are written by tools/build-sw.py — run it after changing files.
 
-const VERSION = '1.0.0-8efd286ce2';
+const VERSION = '1.0.0-d8ed48c19a';
 const CACHE = `moa-${VERSION}`;
 const ASSETS = [
   './',
@@ -14,6 +14,7 @@ const ASSETS = [
   './js/app.js',
   './js/calc.js',
   './js/data/ammo.js',
+  './js/data/bullets.js',
   './js/data/lapuaDrag.js',
   './js/engine/atmosphere.js',
   './js/engine/drag.js',

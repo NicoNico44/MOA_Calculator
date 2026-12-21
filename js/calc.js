@@ -49,7 +49,9 @@ export function ammoFor(rifle) {
       dragModel: c.dragModel || 'G7',
       bc: Number(c.bc),
     },
-    source: `${c.dragModel || 'G7'} BC ${Number(c.bc) > 0 ? Number(c.bc).toFixed(3) : '—'}`,
+    section: 'custom',
+    src: 'Entered by you',
+    note: '',
   };
 }
 
@@ -58,28 +60,78 @@ export function ammoLabel(ammo) {
   return ammo.kind === 'custom' ? ammo.name : `${ammo.maker} ${ammo.name}`;
 }
 
-/** Drag description for lists: "G7 .326 / .310" or "Doppler Cd curve". */
-export function dragLabel(ammo) {
+const bc3 = (v) => Number(v).toFixed(3).replace(/^0/, '');
+const fpsText = (v) => Math.round(v).toLocaleString('en-US');
+const MACH_FPS = 1116.45; // speed of sound in the standard atmosphere
+
+/** Short BC: "G7 .261", "G1 .535–.521" (by speed), "Radar curve". */
+export function bcShort(ammo) {
   const b = ammo.bullet;
-  if (b.dragModel === 'CUSTOM') return 'Radar Cd curve';
-  const bc = (v) => v.toFixed(3).replace(/^0/, '');
+  if (b.dragModel === 'CUSTOM') return 'Radar curve';
   if (Array.isArray(b.bcPoints) && b.bcPoints.length > 1) {
-    const hi = b.bcPoints[b.bcPoints.length - 1][1];
-    const lo = b.bcPoints[0][1];
-    return `${b.dragModel} ${bc(hi)} / ${bc(lo)}`;
+    const v = b.bcPoints.map((p) => p[1]);
+    return `${b.dragModel} ${bc3(Math.max(...v))}–${bc3(Math.min(...v))}`;
   }
-  return b.bc > 0 ? `${b.dragModel} ${bc(b.bc)}` : b.dragModel;
+  return b.bc > 0 ? `${b.dragModel} ${bc3(b.bc)}` : `${b.dragModel} —`;
+}
+export const dragLabel = bcShort;
+
+const KIND_SHORT = { factory: 'Factory', bullet: 'Bullet', custom: 'Custom' };
+
+/** One line, the same order for every entry: "140 gr · G7 .261 · 2,675 fps · Factory". */
+export function ammoSummary(ammo) {
+  const b = ammo.bullet;
+  return [
+    b.weightGr > 0 ? `${b.weightGr} gr` : null,
+    bcShort(ammo),
+    ammo.mvFps ? `${fpsText(ammo.mvFps)} fps${ammo.kind === 'factory' ? '' : ' typ.'}` : null,
+    KIND_SHORT[ammo.kind] || 'Bullet',
+  ].filter(Boolean).join(' · ');
+}
+export const ammoDetail = ammoSummary;
+
+/** Every BC the maker publishes, in words. */
+function bcFull(ammo) {
+  const b = ammo.bullet;
+  if (b.dragModel === 'CUSTOM') return 'None needed: the bullet’s own measured drag curve';
+  if (Array.isArray(b.bcBands) && b.bcBands.length > 1) {
+    const n = b.bcBands.length;
+    return `G1 ${b.bcBands.map(([from, v], i) => (i === 0 ? `${bc3(v)} above ${fpsText(from)} fps`
+      : i === n - 1 ? `${bc3(v)} below ${fpsText(b.bcBands[i - 1][0])} fps`
+        : `${bc3(v)} at ${fpsText(from)}–${fpsText(b.bcBands[i - 1][0])} fps`)).join(' · ')}`;
+  }
+  if (Array.isArray(b.bcPoints) && b.bcPoints.length > 1) {
+    return `${b.dragModel} ${b.bcPoints.slice().sort((x, y) => y[0] - x[0])
+      .map(([m, v]) => `${bc3(v)} at Mach ${m} (≈${fpsText(m * MACH_FPS)} fps)`).join(' · ')}`;
+  }
+  const list = [];
+  if (b.g7 > 0 || b.dragModel === 'G7') list.push(`G7 ${bc3(b.g7 || b.bc)}`);
+  if (b.g1 > 0 || b.dragModel === 'G1') list.push(`G1 ${bc3(b.g1 || b.bc)}`);
+  return list.join(' · ') || '—';
 }
 
-/** One-line description of where an entry's drag data comes from. */
-export function ammoDetail(ammo) {
+const MODEL_TEXT = {
+  G7: 'G7 (long boat-tail shape)',
+  G1: 'G1 (flat-base shape)',
+  CUSTOM: 'Doppler-radar drag curve',
+};
+
+/** Labelled details in a fixed order: [label, value, glossary key]. */
+export function ammoSpecs(ammo) {
   const b = ammo.bullet;
-  if (b.dragModel === 'CUSTOM') return 'Lapua Doppler-radar drag curve';
-  const bc = (v) => v.toFixed(3).replace(/^0/, '');
-  if (Array.isArray(b.bcPoints) && b.bcPoints.length > 1) {
-    return b.bcPoints.slice().sort((x, y) => y[0] - x[0]).map(([m, v]) => `${b.dragModel} ${bc(v)} @ M${m}`).join(' · ');
-  }
-  return ammo.source || dragLabel(ammo);
+  const mv = ammo.mvFps
+    ? (ammo.kind === 'factory' ? `${fpsText(ammo.mvFps)} fps box${ammo.barrelIn ? ` (${ammo.barrelIn}" test barrel)` : ''}` : `≈${fpsText(ammo.mvFps)} fps typical`)
+    : 'Not listed: use your chronograph';
+  return [
+    ['Type', ammo.kind === 'factory' ? 'Factory load' : ammo.kind === 'custom' ? 'Custom bullet' : 'Bullet for handloading', 'ammoType'],
+    ['Weight', b.weightGr > 0 ? `${b.weightGr} gr` : '—', 'weight'],
+    ['Diameter', b.diameterIn > 0 ? `${bc3(b.diameterIn)} in` : '—', 'diameter'],
+    ['BC', bcFull(ammo), 'bc'],
+    ['Drag model', MODEL_TEXT[b.dragModel] || b.dragModel, 'dragModel'],
+    ['Velocity', mv, 'mvBox'],
+    ['Length', b.lengthIn > 0 ? `${Number(b.lengthIn).toFixed(3)} in` : 'Not listed: estimated for stability', 'length'],
+    ['Source', [ammo.src, ammo.note].filter(Boolean).join(' · ') || '—', 'source'],
+  ];
 }
 
 function bulletFor(rifle) {

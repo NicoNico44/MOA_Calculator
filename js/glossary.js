@@ -116,6 +116,47 @@ export const GLOSSARY = {
     what: 'The gyroscopic stability factor: how well your barrel\'s twist spins this bullet steady in this air (Miller formula).',
     why: 'Above 1.4 the bullet is fully stable. Between 1.0 and 1.4 it is marginal: it can lose some BC and accuracy. Under 1.0 it may tumble. Thin, warm air helps; cold, dense air hurts.',
   },
+  // ---------- ammunition ----------
+  ammoType: {
+    term: 'Factory load or bullet',
+    what: 'A factory load is loaded ammunition with a box velocity. A bullet is a component for handloading: you supply the velocity.',
+    why: 'Box velocities come from a long test barrel, so either way your chronograph number beats the listed one.',
+  },
+  weight: {
+    term: 'Bullet weight',
+    what: 'The bullet\'s mass in grains (7,000 grains = 1 lb).',
+    why: 'Heavier bullets of the same calibre usually carry a higher BC and keep their speed better, but start slower.',
+  },
+  diameter: {
+    term: 'Diameter',
+    what: 'The bullet\'s diameter in inches, e.g. .264 for 6.5 mm or .308 for .30 cal.',
+    why: 'Used with weight for sectional density and stability.',
+  },
+  bc: {
+    term: 'Ballistic coefficient (BC)',
+    what: 'How well the bullet slips through the air compared with a reference shape. Higher is better.',
+    why: 'BC sets how fast the bullet slows down, which drives drop and wind drift far out. Some makers give several BCs for different speeds; the app uses all of them.',
+  },
+  dragModel: {
+    term: 'Drag model (G1 / G7)',
+    what: 'The reference shape a BC is measured against: G1 is a flat-base bullet, G7 a long boat-tail like modern match and long-range bullets.',
+    why: 'A G7 BC stays truer across speeds for boat-tail bullets, so it predicts long range better. Radar curves skip BC altogether.',
+  },
+  mvBox: {
+    term: 'Box velocity',
+    what: 'The maker\'s muzzle velocity, usually from a 24" test barrel.',
+    why: 'Your barrel, chamber and temperature will differ, often by 50–100 fps. Chronograph your rifle and enter that in the profile.',
+  },
+  length: {
+    term: 'Bullet length',
+    what: 'Overall length of the bullet in inches.',
+    why: 'Only used for stability (Sg), spin drift and aero jump. When it is not listed the app estimates it; measuring one gives a better Sg.',
+  },
+  source: {
+    term: 'Source',
+    what: 'Who published these figures.',
+    why: 'Maker figures are box numbers. The Truing section of the rifle profile corrects them for your rifle at distance.',
+  },
   w10: {
     term: '10 mph column',
     what: 'The wind hold for a 10 mph full-value (3 or 9 o\'clock) wind at each distance.',

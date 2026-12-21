@@ -784,17 +784,8 @@ body.is-offline .wx-btn { opacity: 0.6; }
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.42));
   box-shadow: inset 0 1px 3px rgba(20, 6, 28, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.7);
 }
-/* rulers fade by mask, so the glass behind shows through at the ends */
-[data-theme="neon"] .ruler::before,
-[data-theme="neon"] .ruler::after { display: none; }
-[data-theme="neon"] .ruler--v .ruler__scroll {
-  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
-  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
-}
-[data-theme="neon"] .ruler--h .ruler__scroll {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-}
+/* edge fades: a soft frosted haze, like the glass (a mask here would repaint every frame) */
+[data-theme="neon"] .ruler { --ruler-bg: rgba(255, 246, 250, 0.72); }
 [data-theme="day"] .readout {
   background:
     radial-gradient(85% 120% at 0% 0%, rgba(255, 170, 130, 0.32), transparent 62%),
@@ -1205,10 +1196,8 @@ button.dial-info__item:active { background: var(--panel-2); }
   background: var(--well);
   --accent: var(--wind);
 }
-.wind-ruler.ruler--h .t::before { bottom: 3px; height: 5px; }
-.wind-ruler.ruler--h .t--mid::before { height: 7px; }
-.wind-ruler.ruler--h .t--major::before { height: 9px; }
-.wind-ruler.ruler--h .t[data-v]::after { bottom: auto; top: 3px; font-size: 9.5px; }
+.wind-ruler .ruler__ticks { --tk-off: 3px; --tk-1: 5px; --tk-2: 7px; --tk-3: 9px; }
+.wind-ruler.ruler--h .ruler__lbl { bottom: auto; top: 3px; font-size: 9.5px; }
 .wind-ruler.ruler--h .ruler__needle { bottom: 3px; height: 13px; }
 .wind-ruler.ruler--h .ruler__needle::after { top: -4px; }
 
@@ -1233,13 +1222,11 @@ button.dial-info__item:active { background: var(--panel-2); }
 .ruler--h .ruler__scroll {
   overflow-x: scroll;
   overflow-y: hidden;
-  scroll-snap-type: x mandatory;
   touch-action: pan-x;
 }
 .ruler--v .ruler__scroll {
   overflow-x: hidden;
   overflow-y: scroll;
-  scroll-snap-type: y mandatory;
   touch-action: pan-y;
 }
 /* edge fades drawn over the ticks (a mask on the scroller can cost smooth scrolling) */
@@ -1255,51 +1242,64 @@ button.dial-info__item:active { background: var(--panel-2); }
 .ruler--v::before { top: 0; left: 0; right: 0; height: 24%; background: linear-gradient(to bottom, var(--ruler-bg), transparent); }
 .ruler--v::after { bottom: 0; left: 0; right: 0; height: 24%; background: linear-gradient(to top, var(--ruler-bg), transparent); }
 
-.ruler__track { display: flex; }
-.ruler--h .ruler__track { width: max-content; height: 100%; }
-.ruler--v .ruler__track { flex-direction: column; width: 100%; }
+.ruler__track { position: relative; }
+.ruler--h .ruler__track { height: 100%; }
+.ruler--v .ruler__track { width: 100%; }
 
-.t {
-  position: relative;
-  flex: 0 0 var(--sp);
-  scroll-snap-align: center;
+/* every tick is a stripe of one repeating background (major, mid, minor layers), so
+   long rulers stay cheap to scroll; --tk-* set where the stripes sit and how long */
+.ruler__ticks {
+  position: absolute;
+  --tk-off: 6px;
+  --tk-1: 8px;
+  --tk-2: 12px;
+  --tk-3: 16px;
 }
-.ruler--h .t { width: var(--sp); height: 100%; }
-.ruler--v .t { height: var(--sp); width: 100%; }
+.ruler--h .ruler__ticks {
+  top: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(to right, var(--tick-major) 1.5px, transparent 1.5px),
+    linear-gradient(to right, var(--tick) 1px, transparent 1px),
+    linear-gradient(to right, var(--tick) 1px, transparent 1px);
+  background-size: var(--maj-per) var(--tk-3), var(--mid-per) var(--tk-2), var(--sp) var(--tk-1);
+  background-position:
+    left var(--maj-o) bottom var(--tk-off),
+    left var(--mid-o) bottom var(--tk-off),
+    left var(--min-o) bottom var(--tk-off);
+  background-repeat: repeat-x;
+}
+.ruler--v .ruler__ticks {
+  --tk-off: 12px;
+  --tk-1: 8px;
+  --tk-2: 13px;
+  --tk-3: 21px;
+  left: 0;
+  right: 0;
+  background-image:
+    linear-gradient(to bottom, var(--tick-major) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, var(--tick) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--tick) 1px, transparent 1px);
+  background-size: var(--tk-3) var(--maj-per), var(--tk-2) var(--mid-per), var(--tk-1) var(--sp);
+  background-position:
+    left var(--tk-off) top var(--maj-o),
+    left var(--tk-off) top var(--mid-o),
+    left var(--tk-off) top var(--min-o);
+  background-repeat: repeat-y;
+}
+/* no mid ticks: the mid layer just repeats the minor one */
+.ruler--h .ruler__ticks--nomid { background-size: var(--maj-per) var(--tk-3), var(--sp) var(--tk-1), var(--sp) var(--tk-1); }
+.ruler--v .ruler__ticks--nomid { background-size: var(--tk-3) var(--maj-per), var(--tk-1) var(--sp), var(--tk-1) var(--sp); }
 
-.t::before {
-  content: "";
+.ruler__lbl {
   position: absolute;
-  background: var(--tick);
-  border-radius: 1px;
-}
-.ruler--h .t::before { left: calc(50% - 0.5px); bottom: 6px; width: 1px; height: 8px; }
-.ruler--h .t--mid::before { height: 12px; }
-.ruler--h .t--major::before { left: calc(50% - 0.75px); width: 1.5px; height: 16px; background: var(--tick-major); }
-.ruler--h .t[data-v]::after {
-  content: attr(data-v);
-  position: absolute;
-  left: 50%;
-  bottom: 27px;
-  transform: translateX(-50%);
   font: 500 11px/1 var(--mono);
   color: var(--dim);
   white-space: nowrap;
+  pointer-events: none;
 }
-
-.ruler--v .t::before { top: calc(50% - 0.5px); left: 12px; height: 1px; width: 8px; }
-.ruler--v .t--mid::before { width: 13px; }
-.ruler--v .t--major::before { top: calc(50% - 0.75px); height: 1.5px; width: 21px; background: var(--tick-major); }
-.ruler--v .t[data-v]::after {
-  content: attr(data-v);
-  position: absolute;
-  left: 42px;
-  top: 50%;
-  transform: translateY(-50%);
-  font: 500 12px/1 var(--mono);
-  color: var(--dim);
-  white-space: nowrap;
-}
+.ruler--h .ruler__lbl { bottom: 27px; transform: translateX(-50%); }
+.ruler--v .ruler__lbl { left: 42px; font-size: 12px; transform: translateY(-50%); }
 
 /* the needle: a hairline with an ink dot, like a plotted point */
 .ruler__needle {
@@ -1838,32 +1838,68 @@ button.dial-info__item:active { background: var(--panel-2); }
   padding: 2px 0 10px;
   background: var(--sheet);
 }
-.ammo__group {
-  position: sticky;
-  top: 50px;
-  z-index: 1;
-  padding: 16px 4px 6px;
-  background: var(--sheet);
-  font: 600 10.5px/1 var(--mono);
-  letter-spacing: 0.18em;
+.ammo__lead { margin: 0 4px 6px; }
+.ammo__section {
+  margin: 18px 4px 6px;
+  font: 700 10px/1.2 var(--mono);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--dim);
 }
+.ammo__group {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 12px 10px 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--sheet);
+  text-align: left;
+}
+.ammo__glabel { flex: 1; font: 600 14.5px/1.2 var(--display); color: var(--ink); }
+.ammo__count { font: 600 11px/1 var(--mono); color: var(--dim); }
+.ammo__chev { width: 16px; height: 16px; color: var(--dim); transition: transform 0.15s; }
+.ammo__group.is-open .ammo__chev { transform: rotate(90deg); }
+.ammo__group.is-open { position: sticky; top: 50px; z-index: 1; color: var(--accent); }
+.ammo__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  border-radius: 16px;
+}
+.ammo__row.is-on, .ammo__row.is-open { background: var(--panel-2); }
 .ammo__item {
   position: relative;
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 5px;
-  padding: 11px 42px 11px 13px;
+  padding: 11px 8px 11px 13px;
   border-radius: 16px;
   text-align: left;
 }
-.ammo__item:active, .ammo__item.is-on { background: var(--panel-2); }
-.ammo__item--custom { margin-bottom: 4px; border: 1px dashed var(--line-2); }
+.ammo__item:active { background: var(--panel-2); }
+.ammo__item--custom { margin-bottom: 4px; padding-right: 42px; border: 1px dashed var(--line-2); }
+.ammo__item--custom.is-on { background: var(--panel-2); }
 .ammo__name { font-size: 15px; font-weight: 600; }
-.ammo__meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 500 11px/1.2 var(--mono); color: var(--dim); }
-.ammo__check { position: absolute; right: 12px; top: 50%; margin-top: -10px; color: var(--accent); }
+.ammo__meta { font: 500 11px/1.35 var(--mono); color: var(--dim); }
+.ammo__check { position: absolute; right: 2px; top: 12px; width: 18px; height: 18px; color: var(--accent); }
+.ammo__more { display: grid; place-items: center; color: var(--dim); border-radius: 14px; }
+.ammo__more .ico { width: 16px; height: 16px; transition: transform 0.15s; }
+.ammo__row.is-open .ammo__more .ico { transform: rotate(90deg); color: var(--accent); }
+.ammo__more:active { background: var(--panel-3); }
+.ammo__spec { grid-column: 1 / -1; padding: 0 13px 12px; }
+
+/* labelled bullet details: value, then what the label means */
+.spec { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 9px 10px; margin: 0; }
+.spec dt { padding-top: 1px; font: 700 9.5px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+.spec dd { margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.spec__v { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.spec__def { font-size: 12px; line-height: 1.35; color: var(--dim); }
+.ammo-details { margin: 8px 0 0; }
 .input--search { padding-left: 15px; }
 
 /* editor */
